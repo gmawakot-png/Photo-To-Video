@@ -1640,7 +1640,10 @@
     function togglePlay() {
       if (state.isPlaying) stopPlay();
       else {
-        if (state.curTime >= state.duration - 0.05) state.curTime = 0;
+        if (state.curTime >= state.duration - 0.05) {
+          if (multi() && seq.cur === seq.clips.length - 1) { seekOut(0).then(startPlay); return; } // आख़िर से दोबारा play = पूरी movie शुरू से
+          state.curTime = 0;
+        }
         startPlay();
       }
     }
@@ -1785,13 +1788,8 @@
         syncCustomAudioPlayback();
         updateLevelMeter();
         if (state.curTime >= state.duration) {
-          state.curTime = 0;
-          if (multi() && (seq.cur < seq.clips.length - 1 || !state.isExporting)) nextClip();
-          else if (state.isExporting) { state.curTime = state.duration; stopPlay(); }
-          else {
-            if (state.mediaType === 'video') { vidEl.currentTime = state.trimIn; vidEl.play().catch(() => {}); }
-            if (state.hasCustomAudio) audEl.pause();
-          }
+          if (multi() && seq.cur < seq.clips.length - 1) { state.curTime = 0; nextClip(); }
+          else { state.curTime = state.duration; stopPlay(); } // आख़िर में रुक जाओ, अपने-आप दोबारा शुरू मत हो
         }
         updateTimeline();
       }
@@ -1909,12 +1907,12 @@
     const btnProgDone = document.getElementById('btnProgDone');
     btnProgDone.addEventListener('click', () => { if (btnProgDone.textContent !== 'रद्द करें') progMask.classList.add('hidden'); });
 
-    function saveDownload(blob, name) {
+    function saveDownload(blob, name, keepMs = 3000) {
       const u = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = u; a.download = name;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(u), 3000);
+      setTimeout(() => URL.revokeObjectURL(u), keepMs);
     }
 
     window.exportFile = async function (cat, ext) {
@@ -2819,6 +2817,10 @@
       syncSpeedBoxes();
     }
     window.addEventListener('mousedown', e => { if (!ctxMenu.contains(e.target)) closeCtx(); }, true);
+    // माउस menu से बाहर जाए तो menu अपने-आप हट जाए
+    let ctxTimer = 0;
+    ctxMenu.addEventListener('mouseleave', e => { clearTimeout(ctxTimer); if (!e.buttons) ctxTimer = setTimeout(closeCtx, 700); });
+    ctxMenu.addEventListener('mouseenter', () => clearTimeout(ctxTimer));
     window.addEventListener('keydown', e => { if (e.key === 'Escape') closeCtx(); });
 
     function sliderRow(label, min, max, step, value, unit, onInput, onDone) {
@@ -3325,7 +3327,7 @@
       const json = new TextEncoder().encode(JSON.stringify(data));
       const d = new Date(), two = n => String(n).padStart(2, '0');
       const name = `Project_${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}_${two(d.getHours())}-${two(d.getMinutes())}.easyproj`;
-      saveDownload(new Blob([PROJ_MAGIC, String(json.length).padStart(12, '0'), json, ...files]), name);
+      saveDownload(new Blob([PROJ_MAGIC, String(json.length).padStart(12, '0'), json, ...files]), name, 30 * 60 * 1000); // बड़ी file है, link देर तक चालू रहे
       notify('💾 Project save: ' + name);
     }
     async function openProject(file) {
@@ -3387,7 +3389,7 @@
         ...TRANSITIONS.map(([type, label]) => ({ label, on: (c.tr ? c.tr.type : '') === type, run: () => choose(type) })),
         '-',
         sliderRow('कितनी देर', 0.3, 2.5, 0.1, dur, 's', null, v => {
-          if (seq.clips[i].tr) { remember(); seq.clips[i].tr = { type: seq.clips[i].tr.type, dur: v }; }
+          if (seq.clips[i].tr) { remember(); seq.clips[i].tr = { type: seq.clips[i].tr.type, dur: v }; closeCtx(); previewTransition(i); }
           else notify('पहले कोई style चुनें');
         }),
         { label: '✨ यही style सब जगह लगाएँ', run: () => {
@@ -3803,15 +3805,32 @@
           const tracks = eb([0x16,0x54,0xAE,0x6B], trackList);
           blocks.sort((a, b) => (a.timeMs - b.timeMs) || (a.track - b.track));
           const clusters = []; let cTime = -1, cParts = [];
-          const flush = () => { if (!cParts.length) return; clusters.push(eb([0x1F,0x43,0xB6,0x75], concat([ebUint([0xE7], cTime), ...cParts]))); cParts = []; };
+          const clTimes = [];
+          const flush = () => { if (!cParts.length) return; clTimes.push(cTime); clusters.push(eb([0x1F,0x43,0xB6,0x75], concat([ebUint([0xE7], cTime), ...cParts]))); cParts = []; };
           for (const p of blocks) {
             if (cTime < 0 || (p.track === 1 && p.key && p.timeMs > cTime) || (p.timeMs - cTime >= 25000)) { flush(); cTime = p.timeMs; }
             const rel = p.timeMs - cTime;
             cParts.push(eb([0xA3], concat([u8([p.track === 1 ? 0x81 : 0x82, (rel >> 8) & 0xff, rel & 0xff, p.key ? 0x80 : 0x00]), p.data])));
           }
           flush();
-          const segLen = info.length + tracks.length + clusters.reduce((s, c) => s + c.length, 0);
-          return new Blob([ebmlHeader, concat([u8([0x18,0x53,0x80,0x67]), vint(segLen)]), info, tracks, ...clusters], { type: 'video/webm' });
+          // Seek index (Cues + SeekHead): इसके बिना player में video आगे-पीछे नहीं हो पाता
+          const fix4 = (id, v) => eb(id, u8([(v / 16777216) & 0xff, (v >> 16) & 0xff, (v >> 8) & 0xff, v & 0xff]));
+          const mkSeekHead = (pInfo, pTracks, pCues) => eb([0x11,0x4D,0x9B,0x74], concat([
+            [[0x15,0x49,0xA9,0x66], pInfo], [[0x16,0x54,0xAE,0x6B], pTracks], [[0x1C,0x53,0xBB,0x6B], pCues]
+          ].map(([id, pos]) => eb([0x4D,0xBB], concat([eb([0x53,0xAB], u8(id)), fix4([0x53,0xAC], pos)])))));
+          const mkCues = base => {
+            let off = base;
+            return eb([0x1C,0x53,0xBB,0x6B], concat(clTimes.map((t, n) => {
+              const pt = eb([0xBB], concat([fix4([0xB3], t), eb([0xB7], concat([ebUint([0xF7], 1), fix4([0xF1], off)]))]));
+              off += clusters[n].length; return pt;
+            })));
+          };
+          const seekLen = mkSeekHead(0, 0, 0).length, cuesLen = mkCues(0).length;
+          const first = seekLen + info.length + tracks.length + cuesLen;
+          const seekHead = mkSeekHead(seekLen, seekLen + info.length, seekLen + info.length + tracks.length);
+          const cues = mkCues(first);
+          const segLen = first + clusters.reduce((s, c) => s + c.length, 0);
+          return new Blob([ebmlHeader, concat([u8([0x18,0x53,0x80,0x67]), vint(segLen)]), seekHead, info, tracks, cues, ...clusters], { type: 'video/webm' });
         }
       };
     }
