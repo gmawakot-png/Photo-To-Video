@@ -10,7 +10,8 @@
       --bg-app: #0b1220; --bg-bar: #111827; --bg-panel: #1a2332; --bg-hover: #243044;
       --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.15); --emerald: #34d399;
       --amber: #fbbf24; --rose: #f87171; --violet: #a78bfa; --text: #f1f5f9;
-      --muted: #94a3b8; --border: #2a3548; --track-video: #0ea5e9; --track-audio: #f59e0b; --trim-mark: #f43f5e;
+      --muted: #94a3b8; --border: #2a3548;
+      --deep: var(--deep); --input: var(--input); --on-accent: var(--on-accent); --stage1: #152033; --stage2: #080d18; --ring: #38bdf8; --ring-glow: rgba(56,189,248,0.22); --kbd: var(--kbd); --danger-text: #fda4af; --track-video: #0ea5e9; --track-audio: #f59e0b; --trim-mark: #f43f5e;
     }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
@@ -29,7 +30,7 @@
       background: transparent; border: none; color: var(--text); font-size: 12.5px; font-weight: 600;
       padding: 7px 11px; border-radius: 7px; cursor: pointer; white-space: nowrap; transition: background 0.12s;
     }
-    .menu-trigger:hover, .menu-item.open .menu-trigger { background: var(--accent); color: #0c1a2e; }
+    .menu-trigger:hover, .menu-item.open .menu-trigger { background: var(--accent); color: var(--on-accent); }
     .dropdown {
       position: fixed; top: 44px; left: 8px; min-width: 250px; max-width: calc(100vw - 16px);
       max-height: calc(100vh - 160px); overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border);
@@ -42,52 +43,52 @@
     }
     .drop-btn:hover { background: var(--bg-hover); }
     .drop-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-    .drop-btn.danger { color: #fda4af; }
-    .drop-btn .kbd { font-size: 10px; color: var(--muted); background: #0f172a; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); }
+    .drop-btn.danger { color: var(--danger-text); }
+    .drop-btn .kbd { font-size: 10px; color: var(--muted); background: var(--input); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); }
     .drop-sep { height: 1px; background: var(--border); margin: 6px 4px; }
     .drop-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent); padding: 5px 11px 3px; }
     .drop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 4px 6px; }
     .drop-grid.cols2 { grid-template-columns: repeat(2, 1fr); }
     .mini-pill {
-      background: #0f172a; border: 1px solid var(--border); color: var(--text); font-size: 11.5px; font-weight: 600;
+      background: var(--input); border: 1px solid var(--border); color: var(--text); font-size: 11.5px; font-weight: 600;
       padding: 6px 4px; border-radius: 7px; cursor: pointer; text-align: center;
     }
-    .mini-pill:hover, .mini-pill.active { background: var(--accent); color: #0c1a2e; border-color: var(--accent); }
+    .mini-pill:hover, .mini-pill.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
     .drop-row { padding: 6px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
     .drop-row input[type="range"] { width: 110px; accent-color: var(--accent); cursor: pointer; }
-    .drop-row input[type="number"] { width: 58px; background: #0f172a; border: 1px solid var(--border); color: var(--text); border-radius: 5px; padding: 3px 5px; font-size: 12px; text-align: center; }
+    .drop-row input[type="number"] { width: 58px; background: var(--input); border: 1px solid var(--border); color: var(--text); border-radius: 5px; padding: 3px 5px; font-size: 12px; text-align: center; }
     .drop-row input[type="color"] { width: 28px; height: 22px; border: none; background: transparent; cursor: pointer; }
     .top-spacer { flex: 1; }
     .shortcut-hint { font-size: 11px; color: var(--muted); padding: 0 8px; white-space: nowrap; }
-    .shortcut-hint kbd { background: #1e293b; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 10px; margin: 0 1px; }
+    .shortcut-hint kbd { background: var(--kbd); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 10px; margin: 0 1px; }
     .workspace {
       flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; background: radial-gradient(ellipse at center, #152033 0%, #080d18 100%); padding: 10px;
+      overflow: hidden; background: radial-gradient(ellipse at center, var(--stage1) 0%, var(--stage2) 100%); padding: 10px;
     }
     .canvas-frame {
-      position: relative; box-shadow: 0 12px 40px rgba(0,0,0,0.7); border: 1.5px solid #2a3548;
+      position: relative; box-shadow: 0 0 0 5px var(--ring-glow), 0 12px 40px rgba(0,0,0,0.55); border: 2px solid var(--ring);
       border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
     canvas#stageCanvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
     canvas#stageCanvas:active { cursor: grabbing; }
     .empty-hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; padding: 16px; z-index: 10; }
     .empty-box {
-      pointer-events: auto; background: rgba(26, 35, 50, 0.96); border: 1px solid var(--border); border-radius: 16px;
+      pointer-events: auto; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px;
       padding: 22px 24px; max-width: 380px; text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,0.55);
     }
     .empty-box h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
     .empty-box p { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
     .empty-box .hint-keys { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
-    .empty-box .hint-keys kbd { background: #0f172a; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 10px; }
-    .cta-btn { background: var(--accent); color: #0c1a2e; border: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 9px; cursor: pointer; }
+    .empty-box .hint-keys kbd { background: var(--input); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 10px; }
+    .cta-btn { background: var(--accent); color: var(--on-accent); border: none; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 9px; cursor: pointer; }
     .cta-btn:hover { filter: brightness(1.08); }
     .crop-float {
-      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.95);
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: var(--bg-bar);
       border: 1px solid var(--accent); padding: 6px 12px; border-radius: 999px; display: flex; align-items: center; gap: 8px; font-size: 12px; z-index: 25;
     }
     .toast {
-      position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.94);
-      border: 1px solid var(--accent); color: #e0f2fe; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; z-index: 40; pointer-events: none;
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: var(--bg-bar);
+      border: 1px solid var(--accent); color: var(--text); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; z-index: 40; pointer-events: none;
     }
     .timeline-panel {
       background: var(--bg-bar); border-top: 1px solid var(--border); flex-shrink: 0;
@@ -95,7 +96,7 @@
     }
     .transport { height: 40px; display: flex; align-items: center; padding: 0 10px; gap: 8px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
     .play-btn {
-      width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--accent); color: #0c1a2e;
+      width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--accent); color: var(--on-accent);
       font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .play-btn:hover { filter: brightness(1.1); }
@@ -115,7 +116,7 @@
     .tracks-area { flex: 1; position: relative; padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; overflow-x: hidden; }
     .track-row { display: flex; align-items: center; gap: 8px; height: var(--trackH); flex-shrink: 0; }
     .track-label { width: 48px; flex-shrink: 0; font-size: 11px; font-weight: 800; color: var(--muted); text-align: right; text-transform: uppercase; letter-spacing: 0.3px; }
-    .track-rail-wrap { flex: 1; height: calc(var(--trackH) - 4px); overflow: hidden; position: relative; border: 1px solid var(--border); border-radius: 8px; background: #0a0f1a; }
+    .track-rail-wrap { flex: 1; height: calc(var(--trackH) - 4px); overflow: hidden; position: relative; border: 1px solid var(--border); border-radius: 8px; background: var(--deep); }
     .track-rail { position: absolute; top: 0; bottom: 0; left: 0; height: 100%; width: 100%; cursor: pointer; }
     .clip-block {
       position: absolute; top: 4px; bottom: 4px; border-radius: 5px; display: flex; align-items: center;
@@ -134,13 +135,13 @@
     .help-chip { font-size: 10.5px; color: var(--muted); padding: 0 4px; white-space: nowrap; }
     .modal-mask { position: fixed; inset: 0; background: rgba(8, 12, 22, 0.82); display: flex; align-items: center; justify-content: center; z-index: 120; padding: 16px; }
     .prog-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; width: 100%; max-width: 340px; text-align: center; }
-    .prog-track { width: 100%; height: 8px; background: #0a0f1a; border-radius: 999px; overflow: hidden; margin: 14px 0; }
+    .prog-track { width: 100%; height: 8px; background: var(--deep); border-radius: 999px; overflow: hidden; margin: 14px 0; }
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--emerald), var(--accent)); transition: width 0.15s ease; }
     #tlResizer { height: 8px; flex-shrink: 0; cursor: ns-resize; touch-action: none; background: linear-gradient(var(--border), var(--border)) center / 60px 3px no-repeat; }
-    .edit-field { width: 100%; background: #0a0f1a; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px; font: inherit; font-size: 12px; }
+    .edit-field { width: 100%; background: var(--deep); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px; font: inherit; font-size: 12px; }
     .edit-num { width: 62px; }
     .seq-row { height: var(--trackH); display: flex !important; }
-    .seq-strip { flex: 1; min-width: 0; height: 100%; display: block; position: relative; overflow: hidden; gap: 2px; background: #0a0f1a; border-radius: 8px; scrollbar-width: none; }
+    .seq-strip { flex: 1; min-width: 0; height: 100%; display: block; position: relative; overflow: hidden; gap: 2px; background: var(--deep); border-radius: 8px; scrollbar-width: none; }
     .seq-inner { position: relative; height: 100%; width: 100%; }
     .seq-chip {
       position: absolute; top: 0; bottom: 0; min-width: 6px; box-sizing: border-box; display: flex; align-items: center; gap: 4px;
@@ -150,7 +151,7 @@
     .seq-chip.audio { background: #4a3514; }
     .seq-chip img { height: 100%; max-width: 45%; object-fit: cover; border-radius: 4px; }
     .seq-chip span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-    .seq-chip button { background: #0a0f1a; color: var(--text); border: 0; border-radius: 4px; font-size: 10px; padding: 2px 4px; cursor: pointer; }
+    .seq-chip button { background: var(--deep); color: var(--text); border: 0; border-radius: 4px; font-size: 10px; padding: 2px 4px; cursor: pointer; }
     #ctxMenu {
       position: fixed; z-index: 500; min-width: 270px; max-width: 330px; max-height: calc(100vh - 16px); overflow-y: auto;
       background: var(--bg-bar); border: 1px solid var(--border); border-radius: 10px; padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,0.6);
@@ -161,11 +162,11 @@
     .seq-head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 5px #000; pointer-events: none; z-index: 2; }
     .seq-plus {
       position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 3; flex: none; align-self: center; width: 22px; height: 22px;
-      padding: 0; border-radius: 50%; border: 0; cursor: pointer; background: var(--accent); color: #0c1a2e; font-weight: 900; font-size: 15px; line-height: 22px;
+      padding: 0; border-radius: 50%; border: 0; cursor: pointer; background: var(--accent); color: var(--on-accent); font-weight: 900; font-size: 15px; line-height: 22px;
     }
     .seq-plus.on { background: #facc15; font-size: 12px; }
     #seqFull { position: relative; flex: none; width: 100%; height: 100%; cursor: pointer; overflow: hidden; }
-    #fullWrap { flex: 1; min-width: 0; height: 100%; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px var(--border); background: #0a0f1a; position: relative; }
+    #fullWrap { flex: 1; min-width: 0; height: 100%; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px var(--border); background: var(--deep); position: relative; }
     .full-part { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-right: 2px solid #facc15; background-size: auto 100%; background-repeat: repeat-x; }
     .full-part span { position: absolute; left: 3px; top: 2px; font-size: 10px; font-weight: 800; background: rgba(0,0,0,0.65); padding: 0 4px; border-radius: 4px; }
     #btnBigScreen { position: absolute; right: 12px; bottom: 10px; z-index: 5; }
@@ -180,6 +181,17 @@
     .len-handle.L.first { left: 0; }
     .len-handle.R { right: 0; }
     .len-handle:hover { opacity: 1; }
+    #progMask { background: transparent; align-items: flex-start; justify-content: flex-end; padding: 62px 14px; }
+    #progMask .prog-card { box-shadow: 0 10px 30px rgba(0,0,0,0.55); }
+  
+    /* ===== Themes ===== */
+    :root[data-theme="graphite"] { --bg-app:#2b2f36; --bg-bar:#343941; --bg-panel:#3d434d; --bg-hover:#4a515d; --accent:#4cc2ff; --accent-soft:rgba(76,194,255,0.16); --text:#f2f4f7; --muted:#b4bcc8; --border:#565e6b; --deep:#23272d; --input:#2f343c; --stage1:#4a505b; --stage2:#2f333a; --ring:#8fd3ff; --ring-glow:rgba(143,211,255,0.22); --kbd:#454c57; }
+    :root[data-theme="midnight"] { --bg-app:#141b2d; --bg-bar:#1b2440; --bg-panel:#232e4f; --bg-hover:#2d3a63; --accent:#7c9cff; --accent-soft:rgba(124,156,255,0.18); --text:#eef2ff; --muted:#a3b0d6; --border:#37466f; --deep:#10172a; --input:#19213a; --stage1:#2a3866; --stage2:#121a33; --ring:#9db4ff; --ring-glow:rgba(157,180,255,0.24); --kbd:#2b3760; }
+    :root[data-theme="nature"] { --bg-app:#1c2a22; --bg-bar:#233328; --bg-panel:#2b3d31; --bg-hover:#36503f; --accent:#8fd694; --accent-soft:rgba(143,214,148,0.18); --text:#eef6ee; --muted:#a9c2ad; --border:#3f5a46; --deep:#17221b; --input:#1f2d24; --stage1:#3b5a45; --stage2:#1a2820; --ring:#a8e6ae; --ring-glow:rgba(168,230,174,0.22); --kbd:#36503f; --on-accent:#10261a; }
+    :root[data-theme="eyecare"] { --bg-app:#2a241c; --bg-bar:#342c22; --bg-panel:#3e3528; --bg-hover:#4b4030; --accent:#e8b45a; --accent-soft:rgba(232,180,90,0.18); --text:#f3e9d8; --muted:#c2b49a; --border:#5c4d38; --deep:#231e17; --input:#2f281f; --stage1:#5a4a34; --stage2:#241f17; --ring:#f0c878; --ring-glow:rgba(240,200,120,0.22); --kbd:#4b4030; --on-accent:#2a1d08; }
+    :root[data-theme="softlight"] { --bg-app:#eef1f5; --bg-bar:#ffffff; --bg-panel:#ffffff; --bg-hover:#e3e8ef; --accent:#2563eb; --accent-soft:rgba(37,99,235,0.12); --text:#1f2937; --muted:#5b6678; --border:#cbd3de; --deep:#dfe5ed; --input:#f3f5f8; --stage1:#d3dae5; --stage2:#b9c3d2; --ring:#2563eb; --ring-glow:rgba(37,99,235,0.2); --kbd:#e3e8ef; --on-accent:#ffffff; --danger-text:#be123c; }
+    .topbar { box-shadow: 0 1px 0 var(--border), 0 6px 18px rgba(0,0,0,0.16); }
+    .theme-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -2px; border: 1.5px solid rgba(128,128,128,0.6); }
   </style>
 </head>
 <body>
@@ -240,7 +252,8 @@
           <textarea id="inpText" class="edit-field" rows="2" placeholder="यहाँ लिखें..."></textarea>
           <div class="drop-row"><span>Size</span><input type="range" id="inpTextSize" min="16" max="120" value="42" /></div>
           <div class="drop-row"><span>Color</span><input type="color" id="inpTextColor" value="#ffffff" /></div>
-          <div class="drop-row"><span>कब से (sec)</span><input type="number" id="inpTextFrom" class="edit-field edit-num" min="0" step="0.5" value="0" /></div>
+          <div class="drop-row"><span>Animation</span><select id="inpTextAnim" class="edit-field"><option value="none">कोई नहीं</option><option value="fade">धीरे से आना (Fade)</option><option value="type">टाइप होना (Typewriter)</option><option value="up">नीचे से ऊपर Slide</option><option value="down">ऊपर से नीचे Slide</option><option value="left">बाएँ से Slide</option><option value="pop">उछलकर आना (Pop)</option><option value="zoom">Zoom होकर आना</option><option value="wave">लहराते अक्षर (Wave)</option><option value="glow">चमकता Glow</option></select></div>
+        <div class="drop-row"><span>कब से (sec)</span><input type="number" id="inpTextFrom" class="edit-field edit-num" min="0" step="0.5" value="0" /></div>
           <div class="drop-row"><span>कब तक (खाली = अंत)</span><input type="number" id="inpTextTo" class="edit-field edit-num" min="0" step="0.5" /></div>
         </div>
         <button class="drop-btn" id="btnAddText">➕ Text जोड़ो</button>
@@ -364,6 +377,10 @@
         <button class="drop-btn anim-btn" data-anim="kenout">🔎 Ken Burns Zoom Out</button>
         <button class="drop-btn anim-btn" data-anim="punch">💥 Zoom Punch</button>
         <button class="drop-btn anim-btn" data-anim="popin">🎯 Pop-Up</button>
+        <button class="drop-btn anim-btn" data-anim="zoombeat">🥁 Beat Zoom (Reels वाली धड़कन)</button>
+        <button class="drop-btn anim-btn" data-anim="handheld">🎥 Handheld Camera</button>
+        <button class="drop-btn anim-btn" data-anim="rotzoom">🌀 Rotate Zoom</button>
+        <button class="drop-btn anim-btn" data-anim="whip">💨 Whip Pan Entry</button>
         <button class="drop-btn anim-btn" data-anim="bounce">🏀 Bounce</button>
         <button class="drop-btn anim-btn" data-anim="spin">🌀 Spin</button>
         <button class="drop-btn anim-btn" data-anim="pulse">💓 Pulse Zoom</button>
@@ -382,8 +399,48 @@
         <button class="drop-btn anim-btn" data-anim="swing">🕰️ Swing</button>
         <button class="drop-btn anim-btn" data-anim="heart">❤️ Heartbeat</button>
         <button class="drop-btn anim-btn" data-anim="glitch">⚡ Glitch</button>
+        <button class="drop-btn anim-btn" data-anim="drop">⬇️ ऊपर से Drop + Bounce</button>
+        <button class="drop-btn anim-btn" data-anim="jelly">🍮 Jelly Pop</button>
+        <button class="drop-btn anim-btn" data-anim="flash">📸 Flash Open</button>
+        <button class="drop-btn anim-btn" data-anim="drift">🎬 Slow Cinematic Drift</button>
+        <button class="drop-btn anim-btn" data-anim="tilt">📐 Dutch Tilt</button>
         <div class="drop-sep"></div>
         <div class="drop-row"><span>Speed</span><input type="range" id="rngAnimSpeed" min="0.5" max="3" step="0.25" value="1" /></div>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <button class="menu-trigger">🍃 Animation 2</button>
+      <div class="dropdown">
+        <div class="drop-label">किस पर लगे?</div>
+        <div style="display:flex;gap:6px;">
+          <button class="mini-pill active scope-btn" data-scope="one">सिर्फ़ चुनी हुई पर</button>
+          <button class="mini-pill scope-btn" data-scope="all">पूरी line पर</button>
+        </div>
+        <div class="drop-label">ऊपर से गिरने / उड़ने वाले Effects</div>
+        <button class="drop-btn fall-btn active" data-fall="none">❌ कुछ नहीं</button>
+        <button class="drop-btn fall-btn" data-fall="rays">☀️ धूप की किरणें + उड़ती धूल</button>
+        <button class="drop-btn fall-btn" data-fall="bokeh">🔮 Bokeh रोशनी</button>
+        <button class="drop-btn fall-btn" data-fall="mist">🌫️ हल्की धुंध</button>
+        <button class="drop-btn fall-btn" data-fall="rain">🌧️ बारिश</button>
+        <button class="drop-btn fall-btn" data-fall="snow">❄️ बर्फ़बारी</button>
+        <button class="drop-btn fall-btn" data-fall="confetti">🎊 रंगीन Confetti</button>
+        <button class="drop-btn fall-btn" data-fall="firefly">✨ जुगनू</button>
+        <button class="drop-btn fall-btn" data-fall="sparkle">🌟 चमकते तारे</button>
+        <div class="drop-row"><span>मात्रा</span><input type="range" id="rngFall" min="0.4" max="2.5" step="0.1" value="1" /></div>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <button class="menu-trigger">🎨 Theme</button>
+      <div class="dropdown">
+        <div class="drop-label">अपनी आँखों के हिसाब से रंग चुनें</div>
+        <button class="drop-btn theme-btn" data-theme="dark"><span class="theme-dot" style="background:#0b1220"></span>Dark Pro (गहरा)</button>
+        <button class="drop-btn theme-btn" data-theme="graphite"><span class="theme-dot" style="background:#3d434d"></span>Graphite (मध्यम धूसर)</button>
+        <button class="drop-btn theme-btn" data-theme="midnight"><span class="theme-dot" style="background:#232e4f"></span>Midnight Blue</button>
+        <button class="drop-btn theme-btn" data-theme="nature"><span class="theme-dot" style="background:#2b3d31"></span>Natural Green (प्राकृतिक)</button>
+        <button class="drop-btn theme-btn" data-theme="eyecare"><span class="theme-dot" style="background:#e8b45a"></span>Eye Care (आँखों को आराम)</button>
+        <button class="drop-btn theme-btn" data-theme="softlight"><span class="theme-dot" style="background:#eef1f5"></span>Soft Light (हल्का)</button>
       </div>
     </div>
 
@@ -1174,6 +1231,8 @@
     function markAnim() {
       document.querySelectorAll('.anim-btn').forEach(b => b.classList.toggle('active', b.dataset.anim === state.anim));
       document.getElementById('rngAnimSpeed').value = state.animSpeed;
+      document.querySelectorAll('.fall-btn').forEach(b => b.classList.toggle('active', b.dataset.fall === state.fall));
+      document.getElementById('rngFall').value = state.fallAmt;
     }
     const animTargets = () => (animScope === 'all' ? seq.clips : targets());
     function setAnim(key, value) {
@@ -1184,9 +1243,21 @@
     document.querySelectorAll('.scope-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         animScope = btn.dataset.scope;
-        document.querySelectorAll('.scope-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.scope-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === animScope));
       });
     });
+    document.querySelectorAll('.fall-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const many = animTargets().some(c => c !== seq.clips[seq.cur]);
+        if (many) remember();
+        setAnim('fall', btn.dataset.fall);
+        markAnim();
+        if (many) notify(`🍃 ${animTargets().length} clips पर effect लगा`);
+        if (state.fall !== 'none' && !state.isPlaying) startPlay();
+        closeAllMenus();
+      });
+    });
+    document.getElementById('rngFall').addEventListener('input', e => setAnim('fallAmt', Number(e.target.value)));
     document.querySelectorAll('.anim-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const many = animTargets().some(c => c !== seq.clips[seq.cur]);
@@ -1831,7 +1902,7 @@
         else if (state.anim === 'shake') ax = Math.sin(t*25)*9;
 
         // नए animations: समय हर clip की शुरुआत से गिना जाता है
-        let aAlpha = 1, aBlur = 0, aFlip = 1;
+        let aAlpha = 1, aBlur = 0, aFlip = 1, aBright = 1;
         const live = state.isPlaying || state.isExporting || state.capturingGif;
         const sec = state.curTime / rate();
         const u = live ? Math.min(1, sec * state.animSpeed / 0.7) : 1;
@@ -1853,6 +1924,15 @@
           case 'pan': aSc = 1.18; ax = (0.5 - prog) * state.w * 0.14; break;
           case 'swing': aRot = Math.sin(t*2.5)*7; break;
           case 'heart': aSc = 1 + Math.pow(Math.max(0, Math.sin(t*5)), 6)*0.14; break;
+          case 'zoombeat': aSc = 1.04 + 0.09 * Math.pow(1 - ((t * 2) % 1), 3); break;
+          case 'handheld': aSc = 1.07; ax = Math.sin(t*1.7)*9 + Math.sin(t*3.9)*4; ay = Math.cos(t*1.3)*7 + Math.sin(t*4.3)*3; aRot = Math.sin(t*1.1)*1.2; break;
+          case 'rotzoom': aSc = 1 + 0.3 * prog; aRot = -5 * (1 - prog); break;
+          case 'whip': ax = -canvas.width * left * left; aBlur = 16 * left; break;
+          case 'drop': { const b = u < 0.6 ? (1 - u / 0.6) : Math.abs(Math.sin((u - 0.6) / 0.4 * Math.PI * 2)) * 0.06 * (1 - u); ay = (u < 0.6 ? -canvas.height * b * b : -canvas.height * b); break; }
+          case 'jelly': aFlip = 1 + 0.18 * Math.sin(u * 20) * left; aSc = 1 - 0.1 * Math.sin(u * 20) * left; break;
+          case 'flash': aBright = 1 + 3 * left; break;
+          case 'drift': aSc = 1.12; ay = (0.5 - prog) * canvas.height * 0.07; ax = (prog - 0.5) * canvas.width * 0.03; break;
+          case 'tilt': aSc = 1.1; aRot = Math.sin(t * 0.9) * 3.5; break;
           case 'glitch': if (Math.sin(t*7) > 0.7) { ax = Math.sin(t*90)*22; ay = Math.sin(t*130)*6; } break;
         }
 
@@ -1862,7 +1942,8 @@
         ctx.rotate(((state.rot + aRot)*Math.PI)/180);
         ctx.scale(state.flipH * aSc * aFlip, state.flipV * aSc);
         const baseFilter = buildFilter();
-        ctx.filter = aBlur > 0.3 ? (baseFilter === 'none' ? '' : baseFilter + ' ') + `blur(${aBlur}px)` : baseFilter;
+        const extraFilter = (aBlur > 0.3 ? `blur(${aBlur}px) ` : '') + (aBright !== 1 ? `brightness(${aBright})` : '');
+        ctx.filter = extraFilter ? (baseFilter === 'none' ? '' : baseFilter + ' ') + extraFilter : baseFilter;
         if (state.chromaOn) {
           const keyed = processChroma(state.mediaEl, sx, sy, sw, sh);
           ctx.drawImage(keyed, -state.w/2, -state.h/2, state.w, state.h);
@@ -1906,6 +1987,15 @@
     const progFill = document.getElementById('progFill');
     const btnProgDone = document.getElementById('btnProgDone');
     btnProgDone.addEventListener('click', () => { if (btnProgDone.textContent !== 'रद्द करें') progMask.classList.add('hidden'); });
+    // Export पूरा होते ही box अपने-आप हट जाए
+    let progAuto = 0;
+    new MutationObserver(() => {
+      if (btnProgDone.classList.contains('hidden') || btnProgDone.textContent === 'रद्द करें' || /Error|रद्द/.test(progHead.textContent)) return;
+      clearTimeout(progAuto);
+      progAuto = setTimeout(() => {
+        if (!btnProgDone.classList.contains('hidden') && btnProgDone.textContent !== 'रद्द करें') progMask.classList.add('hidden');
+      }, 2500);
+    }).observe(btnProgDone, { attributes: true, attributeFilter: ['class'], childList: true });
 
     function saveDownload(blob, name, keepMs = 3000) {
       const u = URL.createObjectURL(blob);
@@ -1989,10 +2079,11 @@
         progHead.textContent = 'Creating Animated GIF...'; progSub.textContent = 'Capturing frames...';
         progFill.style.width = '5%'; btnProgDone.classList.add('hidden'); progMask.classList.remove('hidden');
 
-        const gw = 360, gh = Math.round((canvas.height/canvas.width)*gw);
+        const gw = Math.min(canvas.width, 720), gh = Math.round((canvas.height/canvas.width)*gw);
         const gCanvas = document.createElement('canvas'); gCanvas.width = gw; gCanvas.height = gh;
         const gCtx = gCanvas.getContext('2d');
-        const totalFrames = 24, dur = Math.min(4, state.duration), frames = [];
+        const dur = Math.min(5, state.duration), totalFrames = Math.max(8, Math.round(dur * 10)), frames = [];
+        gCtx.imageSmoothingQuality = 'high';
 
         state.capturingGif = true;
         for (let i = 0; i < totalFrames; i++) {
@@ -2004,7 +2095,8 @@
           progFill.style.width = Math.round(((i+1)/totalFrames)*85) + '%';
         }
         state.capturingGif = false;
-        const gifBlob = buildAnimatedGif(frames, gw, gh, 10);
+        progHead.textContent = 'GIF के रंग सँवार रहे हैं...'; await workerWait(40);
+        const gifBlob = await buildAnimatedGif(frames, gw, gh, 10, p => { progFill.style.width = (85 + Math.round(p * 14)) + '%'; });
         state.isExporting = false;
         saveDownload(gifBlob, 'EasyStudio.gif');
         progFill.style.width = '100%'; progHead.textContent = 'EasyStudio.gif Ready!'; progSub.textContent = 'Animated GIF downloaded!';
@@ -2100,39 +2192,95 @@
       return new Blob([ab], { type: 'audio/wav' });
     }
 
-    function buildAnimatedGif(frames, w, h, delayCs) {
-      const out = [];
-      const pushStr = s => { for (let i=0;i<s.length;i++) out.push(s.charCodeAt(i)); };
-      const pushU16 = v => { out.push(v&0xff, (v>>8)&0xff); };
-      pushStr('GIF89a'); pushU16(w); pushU16(h); out.push(0xf7,0,0);
-      for (let i=0;i<256;i++) out.push(Math.round(((i>>5)&7)*255/7), Math.round(((i>>2)&7)*255/7), Math.round((i&3)*255/3));
-      out.push(0x21,0xff,0x0b); pushStr('NETSCAPE2.0'); out.push(0x03,0x01,0x00,0x00,0x00);
-      for (const frame of frames) {
-        out.push(0x21,0xf9,0x04,0x00); pushU16(delayCs); out.push(0x00,0x00);
-        out.push(0x2c); pushU16(0); pushU16(0); pushU16(w); pushU16(h); out.push(0x00,0x08);
-        const px = frame.data, idx = new Uint8Array(w*h);
-        for (let i=0,j=0; i<px.length; i+=4,j++) idx[j] = ((px[i]>>5)<<5)|((px[i+1]>>5)<<2)|(px[i+2]>>6);
-        const lzwBytes = []; let bitBuf=0, bitCnt=0;
-        const writeBits = (code, bits) => {
-          bitBuf |= (code << bitCnt); bitCnt += bits;
-          while (bitCnt >= 8) { lzwBytes.push(bitBuf & 0xff); bitBuf >>= 8; bitCnt -= 8; }
+    async function buildAnimatedGif(frames, w, h, delayCs, onProgress) {
+      // हर frame की अपनी 256 रंगों की palette (median cut) + Floyd-Steinberg dithering
+      const ch = (v, c) => (v >> (16 - 8 * c)) & 255;
+      const makePalette = frame => {
+        const step = Math.max(1, Math.floor(w * h / 40000)), samples = [];
+        for (let i = 0; i < frame.data.length; i += 4 * step) samples.push((frame.data[i] << 16) | (frame.data[i + 1] << 8) | frame.data[i + 2]);
+        const boxes = [{ v: samples, range: 255, ch: 0 }];
+        const measure = bx => {
+          let best = 0, range = -1;
+          for (let c = 0; c < 3; c++) { let lo = 255, hi = 0; for (const v of bx.v) { const x = ch(v, c); if (x < lo) lo = x; if (x > hi) hi = x; } if (hi - lo > range) { range = hi - lo; best = c; } }
+          bx.range = range; bx.ch = best;
         };
-        writeBits(256, 9);
-        for (let i=0; i<idx.length; i++) { writeBits(idx[i], 9); if ((i+1)%120===0) writeBits(256,9); }
-        writeBits(257, 9);
-        if (bitCnt > 0) lzwBytes.push(bitBuf & 0xff);
-        for (let i=0; i<lzwBytes.length; i+=255) {
-          const chunk = lzwBytes.slice(i, i+255); out.push(chunk.length);
-          for (const b of chunk) out.push(b);
+        measure(boxes[0]);
+        while (boxes.length < 256) {
+          let bi = -1, bs = 0;
+          boxes.forEach((bx, i) => { const sc = bx.v.length > 1 ? bx.range * Math.sqrt(bx.v.length) : 0; if (sc > bs) { bs = sc; bi = i; } });
+          if (bi < 0) break;
+          const bx = boxes[bi], c = bx.ch;
+          bx.v.sort((p, q) => ch(p, c) - ch(q, c));
+          const mid = bx.v.length >> 1, n1 = { v: bx.v.slice(0, mid) }, n2 = { v: bx.v.slice(mid) };
+          measure(n1); measure(n2); boxes.splice(bi, 1, n1, n2);
         }
+        const pal = boxes.map(bx => { let r = 0, g = 0, b = 0; for (const v of bx.v) { r += ch(v, 0); g += ch(v, 1); b += ch(v, 2); } const n = bx.v.length || 1; return [Math.round(r / n), Math.round(g / n), Math.round(b / n)]; });
+        while (pal.length < 256) pal.push([0, 0, 0]);
+        return pal;
+      };
+      const quantize = frame => {
+        const pal = makePalette(frame), lut = new Int16Array(262144).fill(-1);
+        const nearest = (r, g, b) => {
+          const key = ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2);
+          if (lut[key] >= 0) return lut[key];
+          const qr = (r & 0xfc) + 2, qg = (g & 0xfc) + 2, qb = (b & 0xfc) + 2; let bi = 0, bd = 1e9;
+          for (let i = 0; i < 256; i++) { const dr = pal[i][0] - qr, dg = pal[i][1] - qg, db = pal[i][2] - qb, d = dr * dr + dg * dg + db * db; if (d < bd) { bd = d; bi = i; } }
+          return (lut[key] = bi);
+        };
+        const px = frame.data, idx = new Uint8Array(w * h), err = new Float32Array(w * h * 3);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const p = y * w + x, o = p * 4, e = p * 3;
+          const r = Math.max(0, Math.min(255, px[o] + err[e])), g = Math.max(0, Math.min(255, px[o + 1] + err[e + 1])), b = Math.max(0, Math.min(255, px[o + 2] + err[e + 2]));
+          const k = nearest(r | 0, g | 0, b | 0); idx[p] = k;
+          const er = (r - pal[k][0]) * 0.85, eg = (g - pal[k][1]) * 0.85, eb = (b - pal[k][2]) * 0.85;
+          const spread = (dx, dy, f) => { const nx = x + dx, ny = y + dy; if (nx < 0 || nx >= w || ny >= h) return; const q = (ny * w + nx) * 3; err[q] += er * f; err[q + 1] += eg * f; err[q + 2] += eb * f; };
+          spread(1, 0, 7 / 16); spread(-1, 1, 3 / 16); spread(0, 1, 5 / 16); spread(1, 1, 1 / 16);
+        }
+        return { idx, pal };
+      };
+      // 3) असली LZW compression (फ़ाइल छोटी)
+      const lzw = idx => {
+        const out = []; let bitBuf = 0, bitCnt = 0, size = 9, next = 258, dict = new Map();
+        const write = (code, bits) => { bitBuf |= code << bitCnt; bitCnt += bits; while (bitCnt >= 8) { out.push(bitBuf & 255); bitBuf >>>= 8; bitCnt -= 8; } };
+        write(256, size);
+        let prefix = idx[0];
+        for (let i = 1; i < idx.length; i++) {
+          const key = prefix * 256 + idx[i], v = dict.get(key);
+          if (v !== undefined) { prefix = v; continue; }
+          write(prefix, size);
+          if (next > (1 << size) - 1 && size < 12) size++;
+          if (next < 4096) dict.set(key, next++);
+          else { write(256, size); dict.clear(); next = 258; size = 9; }
+          prefix = idx[i];
+        }
+        write(prefix, size);
+        if (next > (1 << size) - 1 && size < 12) size++;
+        write(257, size);
+        if (bitCnt > 0) out.push(bitBuf & 255);
+        return out;
+      };
+      const out = [];
+      const pushStr = s => { for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); };
+      const pushU16 = v => { out.push(v & 0xff, (v >> 8) & 0xff); };
+      pushStr('GIF89a'); pushU16(w); pushU16(h); out.push(0x00, 0, 0);
+      out.push(0x21, 0xff, 0x0b); pushStr('NETSCAPE2.0'); out.push(0x03, 0x01, 0x00, 0x00, 0x00);
+      for (let fi = 0; fi < frames.length; fi++) {
+        const { idx, pal } = quantize(frames[fi]);
+        out.push(0x21, 0xf9, 0x04, 0x00); pushU16(delayCs); out.push(0x00, 0x00);
+        out.push(0x2c); pushU16(0); pushU16(0); pushU16(w); pushU16(h); out.push(0x87);
+        for (const c of pal) out.push(c[0], c[1], c[2]);
+        out.push(0x08);
+        const bytes = lzw(idx);
+        for (let i = 0; i < bytes.length; i += 255) { const n = Math.min(255, bytes.length - i); out.push(n); for (let j = 0; j < n; j++) out.push(bytes[i + j]); }
         out.push(0x00);
+        if (onProgress) { onProgress((fi + 1) / frames.length); await new Promise(r => setTimeout(r, 0)); }
       }
       out.push(0x3b);
       return new Blob([new Uint8Array(out)], { type: 'image/gif' });
     }
 
     const $ = id => document.getElementById(id);
-    state.fadeIn = 0; state.fadeOut = 0; state.speed = 1;
+    state.fadeIn = 0; state.fadeOut = 0; state.speed = 1; state.fall = 'none'; state.fallAmt = 1;
     const rate = () => (state.mediaType === 'video' ? state.speed : 1);
     function applySpeed() {
       vidEl.defaultPlaybackRate = state.speed; vidEl.playbackRate = state.speed;
@@ -2169,9 +2317,115 @@
       ctx.restore();
     }
 
+    // ===== Animation 2: गिरते पत्ते, बारिश, बर्फ़ आदि =====
+    const frand = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+    function drawFall(type, amt) {
+      const W = canvas.width, H = canvas.height, m = Math.min(W, H);
+      const live = state.isPlaying || state.isExporting || state.capturingGif;
+      const T = live ? state.curTime : performance.now() / 1000;
+      ctx.save();
+      if (type === 'rays') {
+        ctx.globalCompositeOperation = 'screen';
+        const sx = W * 0.92, sy = -H * 0.12;
+        const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, m * 1.1);
+        glow.addColorStop(0, `rgba(255,236,170,${0.34 + 0.05 * Math.sin(T * 0.5)})`); glow.addColorStop(1, 'rgba(255,220,140,0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+        for (let k = 0; k < 6; k++) {
+          const ang = 2.05 + k * 0.17 + Math.sin(T * 0.15 + k) * 0.02, wid = 0.05 + 0.03 * frand(k, 2), len = Math.hypot(W, H) * 1.2;
+          const a = (0.05 + 0.05 * frand(k, 3)) * (0.75 + 0.25 * Math.sin(T * 0.45 + k * 1.7));
+          const g = ctx.createLinearGradient(sx, sy, sx + Math.cos(ang) * len, sy + Math.sin(ang) * len);
+          g.addColorStop(0, `rgba(255,232,160,${a * 2})`); g.addColorStop(1, 'rgba(255,225,150,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(sx, sy);
+          ctx.lineTo(sx + Math.cos(ang - wid) * len, sy + Math.sin(ang - wid) * len);
+          ctx.lineTo(sx + Math.cos(ang + wid) * len, sy + Math.sin(ang + wid) * len);
+          ctx.closePath(); ctx.fill();
+        }
+        const n = Math.round(55 * amt);
+        for (let i = 0; i < n; i++) {
+          const x = (frand(i, 1) * W + T * m * 0.012 * (0.4 + frand(i, 4)) + Math.sin(T * 0.6 + i) * m * 0.01 + W) % W;
+          const y = (frand(i, 2) * H - T * m * 0.02 * (0.3 + frand(i, 5)) + H * 4) % H;
+          const rad = m * (0.0018 + 0.0035 * frand(i, 3)), a = 0.25 + 0.6 * Math.abs(Math.sin(T * (0.5 + frand(i, 6)) + i));
+          const g = ctx.createRadialGradient(x, y, 0, x, y, rad * 3);
+          g.addColorStop(0, `rgba(255,245,210,${a})`); g.addColorStop(1, 'rgba(255,235,180,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad * 3, 0, 6.2832); ctx.fill();
+        }
+      } else if (type === 'bokeh') {
+        ctx.globalCompositeOperation = 'screen';
+        const n = Math.round(20 * amt), cols = ['255,236,190', '255,214,150', '255,250,235', '190,225,255'];
+        for (let i = 0; i < n; i++) {
+          const rad = m * (0.035 + 0.07 * frand(i, 3)), span = H + 2 * rad;
+          const y = H + rad - (T * m * (0.012 + 0.02 * frand(i, 2)) + frand(i, 4) * span) % span;
+          const x = frand(i, 1) * W + Math.sin(T * 0.3 + i * 1.3) * W * 0.03;
+          const a = (0.1 + 0.14 * frand(i, 5)) * (0.7 + 0.3 * Math.sin(T * 0.8 + i)), c = cols[i % cols.length];
+          const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+          g.addColorStop(0, `rgba(${c},${a * 0.45})`); g.addColorStop(0.82, `rgba(${c},${a * 0.8})`); g.addColorStop(1, `rgba(${c},0)`);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill();
+        }
+      } else if (type === 'mist') {
+        const n = Math.round(7 * amt), band = ctx.createLinearGradient(0, H * 0.45, 0, H);
+        band.addColorStop(0, 'rgba(235,240,245,0)'); band.addColorStop(1, 'rgba(235,240,245,0.22)');
+        ctx.fillStyle = band; ctx.fillRect(0, H * 0.45, W, H * 0.55);
+        for (let i = 0; i < n; i++) {
+          const rad = W * (0.28 + 0.22 * frand(i, 3)), span = W * 1.6 + 2 * rad;
+          const x = (T * W * (0.012 + 0.02 * frand(i, 2)) + frand(i, 4) * span) % span - rad;
+          const y = H * (0.55 + 0.4 * frand(i, 1)) + Math.sin(T * 0.25 + i) * H * 0.02;
+          const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+          g.addColorStop(0, 'rgba(240,244,248,0.16)'); g.addColorStop(1, 'rgba(240,244,248,0)');
+          ctx.fillStyle = g; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+        }
+      } else if (type === 'rain') {
+        ctx.strokeStyle = 'rgba(200,220,255,0.6)'; ctx.lineWidth = Math.max(1, m / 400); ctx.beginPath();
+        const n = Math.round(150 * amt);
+        for (let i = 0; i < n; i++) {
+          const len = m * (0.04 + 0.04 * frand(i, 3)), span = H + len, speed = H * (1.2 + frand(i, 2));
+          const y = (T * speed + frand(i, 4) * span) % span - len, x = frand(i, 1) * (W + 100);
+          ctx.moveTo(x, y); ctx.lineTo(x - len * 0.25, y + len);
+        }
+        ctx.stroke();
+      } else if (type === 'snow') {
+        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        const n = Math.round(100 * amt);
+        for (let i = 0; i < n; i++) {
+          const rad = m * (0.004 + 0.009 * frand(i, 3)), span = H + 2 * rad, speed = H * (0.06 + 0.1 * frand(i, 2));
+          const y = (T * speed + frand(i, 4) * span) % span - rad;
+          const x = frand(i, 1) * W + Math.sin(T * (0.6 + frand(i, 2)) + frand(i, 5) * 6.28) * W * 0.03;
+          ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.2832); ctx.fill();
+        }
+      } else if (type === 'confetti') {
+        const cols = ['#f43f5e', '#facc15', '#22c55e', '#38bdf8', '#a855f7', '#fb923c'], n = Math.round(70 * amt);
+        for (let i = 0; i < n; i++) {
+          const sz = m * (0.012 + 0.014 * frand(i, 3)), span = H + 2 * sz, speed = H * (0.12 + 0.18 * frand(i, 2));
+          const y = (T * speed + frand(i, 4) * span) % span - sz, x = frand(i, 1) * W + Math.sin(T * 1.5 + i) * W * 0.03;
+          ctx.save(); ctx.translate(x, y); ctx.rotate(T * 3 * (frand(i, 5) - 0.5) + i);
+          ctx.fillStyle = cols[i % cols.length]; ctx.fillRect(-sz / 2, -sz / 4, sz, sz / 2); ctx.restore();
+        }
+      } else if (type === 'firefly') {
+        const n = Math.round(34 * amt);
+        for (let i = 0; i < n; i++) {
+          const x = frand(i, 1) * W + Math.sin(T * 0.5 + frand(i, 3) * 6.28) * W * 0.08;
+          const y = frand(i, 2) * H + Math.cos(T * 0.4 + frand(i, 4) * 6.28) * H * 0.08;
+          const rad = m * (0.012 + 0.012 * frand(i, 5)), a = 0.35 + 0.65 * Math.abs(Math.sin(T * 1.3 + frand(i, 6) * 6.28));
+          const g = ctx.createRadialGradient(x, y, 0, x, y, rad * 3);
+          g.addColorStop(0, `rgba(255,240,150,${a})`); g.addColorStop(1, 'rgba(255,220,80,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad * 3, 0, 6.2832); ctx.fill();
+        }
+      } else if (type === 'sparkle') {
+        const n = Math.round(36 * amt);
+        for (let i = 0; i < n; i++) {
+          const x = frand(i, 1) * W, y = frand(i, 2) * H, r = m * (0.008 + 0.018 * frand(i, 3));
+          const a = Math.max(0, Math.sin(T * 2.2 + frand(i, 4) * 6.28));
+          ctx.globalAlpha = a; ctx.fillStyle = '#fff6c8'; ctx.beginPath();
+          for (let k = 0; k < 8; k++) { const rr = k % 2 ? r * 0.25 : r * a + 1, ang = k * Math.PI / 4; ctx.lineTo(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr); }
+          ctx.closePath(); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
     function drawOverlays() {
       textBoxes.length = 0;
       if (state.fx === 'cinematic' && state.mediaType && !state.cropMode) drawCinematic();
+      if (state.fall && state.fall !== 'none' && state.mediaType && !state.cropMode) drawFall(state.fall, state.fallAmt || 1);
       state.texts.forEach((o, i) => {
         const now = globalTime();
         if (now < o.from - 0.01 || (o.to > 0 && now > o.to)) return;
@@ -2180,11 +2434,39 @@
         ctx.font = `bold ${o.size}px "Noto Sans Devanagari", "Nirmala UI", sans-serif`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(3, o.size / 8);
         ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.fillStyle = o.color;
+        // Text Animation
+        const tAnim = o.anim || 'none', liveT = state.isPlaying || state.isExporting || state.capturingGif;
+        const lt = liveT ? Math.max(0, now - o.from) : 99, tt = liveT ? now : performance.now() / 1000;
+        const u = Math.min(1, lt / 0.8), eo = 1 - Math.pow(1 - u, 3);
+        const total = lines.reduce((n, l) => n + l.length, 0);
+        let left = total, tdx = 0, tdy = 0, tsc = 1, tal = 1;
+        if (tAnim === 'fade') tal = eo;
+        else if (tAnim === 'up') { tdy = (1 - eo) * canvas.height * 0.1; tal = eo; }
+        else if (tAnim === 'down') { tdy = -(1 - eo) * canvas.height * 0.1; tal = eo; }
+        else if (tAnim === 'left') { tdx = -(1 - eo) * canvas.width * 0.25; tal = eo; }
+        else if (tAnim === 'pop') tsc = Math.max(0.01, 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2));
+        else if (tAnim === 'zoom') { tsc = 0.4 + 0.6 * eo; tal = eo; }
+        else if (tAnim === 'type') left = liveT ? Math.floor(Math.min(1, lt / Math.max(0.6, total * 0.07)) * total) : total;
+        else if (tAnim === 'glow') { ctx.shadowColor = o.color; ctx.shadowBlur = o.size * (0.3 + 0.25 * Math.sin(tt * 3)); }
+        ctx.globalAlpha = tal;
+        ctx.translate(x + tdx, y + tdy); ctx.scale(tsc, tsc); ctx.translate(-x, -y);
         let w = 0;
         lines.forEach((line, k) => {
           const ly = y + (k - (lines.length - 1) / 2) * lh;
-          ctx.strokeText(line, x, ly); ctx.fillText(line, x, ly);
-          w = Math.max(w, ctx.measureText(line).width);
+          const fullW = ctx.measureText(line).width;
+          if (tAnim === 'wave') {
+            ctx.textAlign = 'left'; let cx = x - fullW / 2;
+            Array.from(line).forEach((chr, n) => {
+              const yy = ly + Math.sin(tt * 4 + n * 0.55) * o.size * 0.14;
+              ctx.strokeText(chr, cx, yy); ctx.fillText(chr, cx, yy); cx += ctx.measureText(chr).width;
+            });
+            ctx.textAlign = 'center';
+          } else {
+            const shown = line.slice(0, Math.max(0, left)); left -= line.length;
+            if (tAnim === 'type') { ctx.textAlign = 'left'; ctx.strokeText(shown, x - fullW / 2, ly); ctx.fillText(shown, x - fullW / 2, ly); ctx.textAlign = 'center'; }
+            else { ctx.strokeText(line, x, ly); ctx.fillText(line, x, ly); }
+          }
+          w = Math.max(w, fullW);
         });
         const h = lh * lines.length;
         textBoxes.push({ i, x: x - w / 2, y: y - h / 2, w, h });
@@ -2214,12 +2496,12 @@
       const o = state.texts[state.selText];
       if (!o) return;
       $('inpText').value = o.text; $('inpTextSize').value = o.size; $('inpTextColor').value = o.color;
-      $('inpTextFrom').value = o.from; $('inpTextTo').value = o.to || '';
+      $('inpTextFrom').value = o.from; $('inpTextTo').value = o.to || ''; $('inpTextAnim').value = o.anim || 'none';
     }
 
     function readTextForm() {
       return {
-        text: $('inpText').value.trim(), size: Number($('inpTextSize').value), color: $('inpTextColor').value,
+        text: $('inpText').value.trim(), size: Number($('inpTextSize').value), color: $('inpTextColor').value, anim: $('inpTextAnim').value,
         from: Math.max(0, Number($('inpTextFrom').value) || 0), to: Math.max(0, Number($('inpTextTo').value) || 0)
       };
     }
@@ -2230,7 +2512,7 @@
       state.selText = state.texts.length - 1;
       refreshTextPanel(); notify('🔤 Text जुड़ गया');
     });
-    ['inpText', 'inpTextSize', 'inpTextColor', 'inpTextFrom', 'inpTextTo'].forEach(id => {
+    ['inpText', 'inpTextSize', 'inpTextColor', 'inpTextAnim', 'inpTextFrom', 'inpTextTo'].forEach(id => {
       $(id).addEventListener('input', () => {
         const o = state.texts[state.selText], f = readTextForm();
         if (o && f.text) Object.assign(o, f);
@@ -2463,7 +2745,7 @@
     const CLIP_KEYS = ['trimIn','trimOut','x','y','w','h','rot','flipH','flipV','crop','fit','speed','clipVol'];
     function saveClip() {
       const c = seq.clips[seq.cur];
-      if (c && !state.switching) { c.anim = state.anim; c.animSpeed = state.animSpeed; }
+      if (c && !state.switching) { c.anim = state.anim; c.animSpeed = state.animSpeed; c.fall = state.fall; c.fallAmt = state.fallAmt; }
       if (c && !state.switching) c.s = JSON.parse(JSON.stringify(Object.fromEntries(CLIP_KEYS.map(k => [k, state[k]]))));
     }
 
@@ -2537,7 +2819,7 @@
       state.fullDuration = (!multi() && !c.custom && c.type === 'image' && state.hasCustomAudio && isFinite(audEl.duration)) ? audEl.duration : c.dur;
       state.trimIn = 0; state.trimOut = null; state.curTime = 0;
       resetTransform(1); state.speed = 1; state.clipVol = 100;
-      state.anim = c.anim || 'none'; state.animSpeed = c.animSpeed || 1; markAnim();
+      state.anim = c.anim || 'none'; state.animSpeed = c.animSpeed || 1; state.fall = c.fall || 'none'; state.fallAmt = c.fallAmt || 1; markAnim();
       if (c.s) Object.assign(state, JSON.parse(JSON.stringify(c.s)));
       else autoFit();
       state.selected = false; state.duration = getEffectiveDuration();
@@ -3296,9 +3578,18 @@
       chip.appendChild(dot);
     }
 
+    // ===== Theme =====
+    function applyTheme(name, save) {
+      document.documentElement.dataset.theme = name === 'dark' ? '' : name;
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === name));
+      if (save) { try { localStorage.setItem('easystudio-theme', name); } catch (e) {} }
+    }
+    document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => { applyTheme(b.dataset.theme, true); closeAllMenus(); }));
+    try { applyTheme(localStorage.getItem('easystudio-theme') || 'dark', false); } catch (e) { applyTheme('dark', false); }
+
     // ===== Project Save / Open (photo, video, audio सब एक ही file में) =====
     const PROJ_MAGIC = 'EASYPROJ1';
-    const CLIP_SAVE = ['s', 'anim', 'animSpeed', 'tr', 'muted', 'dur', 'custom', 'refit'];
+    const CLIP_SAVE = ['s', 'anim', 'animSpeed', 'fall', 'fallAmt', 'tr', 'muted', 'dur', 'custom', 'refit'];
     async function saveProject() {
       closeAllMenus();
       if (!seq.clips.length || state.switching) { notify('⚠️ Save करने के लिए पहले photo/video जोड़ें'); return; }
