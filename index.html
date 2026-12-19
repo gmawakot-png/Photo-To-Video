@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EasyStudio - Simple Photo & Video Editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;700&family=Mukta:wght@400;700&family=Poppins:wght@400;700&family=Baloo+2:wght@400;700&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Rozha+One&family=Tiro+Devanagari+Hindi&family=Khand:wght@400;700&family=Amita:wght@400;700&family=Teko:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@400;700&family=Rajdhani:wght@400;700&family=Martel:wght@400;700&family=Laila:wght@400;700&family=Palanquin:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@400;700&family=Oswald:wght@400;700&family=Inter:wght@400;700&family=Raleway:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;700&family=Modak&family=Jaini&family=Arya:wght@400;700&family=Sura:wght@400;700&family=Kurale&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vesper+Libre:wght@400;700&family=Sahitya:wght@400;700&family=Sumana:wght@400;700&family=Rhodium+Libre&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Marcellus&family=Forum&family=Orbitron:wght@400;700&family=Audiowide&family=Metal+Mania&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Lobster&family=Pacifico&family=Dancing+Script:wght@400;700&family=Bangers&family=Cinzel:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
     :root {
@@ -159,6 +167,7 @@
     #tlScroll { flex-shrink: 0; overflow-x: scroll; overflow-y: hidden; height: 16px; margin: 0 10px 2px 66px; }
     #tlScroll div { height: 1px; }
     #btnSetIn, #btnSetOut, #btnDoTrim, #btnClearTrimBar, #btnSetTrimIn, #btnSetTrimOut, #btnApplyTrim, #btnClearTrim, .track-row:not(.seq-row) { display: none !important; }
+    .tx-hide { display: none !important; }
     .seq-head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 5px #000; pointer-events: none; z-index: 2; }
     .seq-plus {
       position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 3; flex: none; align-self: center; width: 22px; height: 22px;
@@ -192,6 +201,17 @@
     :root[data-theme="softlight"] { --bg-app:#eef1f5; --bg-bar:#ffffff; --bg-panel:#ffffff; --bg-hover:#e3e8ef; --accent:#2563eb; --accent-soft:rgba(37,99,235,0.12); --text:#1f2937; --muted:#5b6678; --border:#cbd3de; --deep:#dfe5ed; --input:#f3f5f8; --stage1:#d3dae5; --stage2:#b9c3d2; --ring:#2563eb; --ring-glow:rgba(37,99,235,0.2); --kbd:#e3e8ef; --on-accent:#ffffff; --danger-text:#be123c; }
     .topbar { box-shadow: 0 1px 0 var(--border), 0 6px 18px rgba(0,0,0,0.16); }
     .theme-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -2px; border: 1.5px solid rgba(128,128,128,0.6); }
+    #textDock { position: fixed; right: 10px; top: 56px; width: 330px; max-height: calc(100vh - 76px); overflow-y: auto; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.55); z-index: 140; display: none; padding: 0 8px 8px; }
+    #textDock.open { display: block; }
+    #textDockHead { position: sticky; top: 0; background: var(--bg-panel); display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 13px; padding: 8px 2px; cursor: move; z-index: 2; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+    #stageMenu { position: fixed; z-index: 700; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 5px; box-shadow: 0 12px 30px rgba(0,0,0,0.5); display: none; min-width: 200px; }
+    #stageMenu.open { display: block; }
+    .text-chip { position: absolute; display: flex; align-items: center; padding: 0 12px; font-size: 11px; font-weight: 700; color: #fff; background: linear-gradient(180deg, #8b5cf6, #6d28d9); border: 1px solid #ddd6fe; border-radius: 6px; cursor: grab; overflow: hidden; white-space: nowrap; box-sizing: border-box; touch-action: none; user-select: none; }
+    .text-chip.active { border: 2px solid #facc15; }
+    .text-chip span { overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+    .text-chip .th { position: absolute; top: 0; bottom: 0; width: 9px; background: rgba(255,255,255,0.4); cursor: ew-resize; }
+    .text-chip .th.L { left: 0; } .text-chip .th.R { right: 0; }
+    .text-chip .th:hover { background: rgba(250,204,21,0.9); }
   </style>
 </head>
 <body>
@@ -248,11 +268,32 @@
         <button class="drop-btn do-redo">↷ Redo <span class="kbd">Ctrl+Y</span></button>
         <div class="drop-sep"></div>
         <div class="drop-label">🔤 Video पर Text</div>
-        <div style="padding:2px 8px;min-width:270px;">
+        <button class="drop-btn" id="btnOpenTextDock">🔤 Text Panel खोलो (preview देखते हुए लिखें)</button>
+        <div id="textPanelWrap" style="padding:2px 8px;min-width:270px;">
           <textarea id="inpText" class="edit-field" rows="2" placeholder="यहाँ लिखें..."></textarea>
-          <div class="drop-row"><span>Size</span><input type="range" id="inpTextSize" min="16" max="120" value="42" /></div>
+          <div class="drop-row"><span>Size</span><input type="range" id="inpTextSize" min="12" max="400" value="42" /></div>
+          <div class="drop-row" id="rowTextRot" style="flex-direction:column;align-items:stretch;gap:4px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;margin-bottom:6px;"><span style="color:var(--accent);font-weight:800;">↻ Text घुमाएँ — डिग्री की संख्या लिखें</span><div style="display:flex;gap:6px;align-items:center;"><button class="mini-pill" id="btnTextRotM">↺ −15</button><input type="number" id="inpTextRot" class="edit-field" style="width:80px;text-align:center;" min="-360" max="360" step="1" value="0" /><span>°</span><button class="mini-pill" id="btnTextRotP">+15 ↻</button><button class="mini-pill" id="btnTextRot0">सीधा</button></div></div>
           <div class="drop-row"><span>Color</span><input type="color" id="inpTextColor" value="#ffffff" /></div>
-          <div class="drop-row"><span>Animation</span><select id="inpTextAnim" class="edit-field"><option value="none">कोई नहीं</option><option value="fade">धीरे से आना (Fade)</option><option value="type">टाइप होना (Typewriter)</option><option value="up">नीचे से ऊपर Slide</option><option value="down">ऊपर से नीचे Slide</option><option value="left">बाएँ से Slide</option><option value="pop">उछलकर आना (Pop)</option><option value="zoom">Zoom होकर आना</option><option value="wave">लहराते अक्षर (Wave)</option><option value="glow">चमकता Glow</option></select></div>
+          <div class="drop-row"><span>Font</span><select id="inpTextFont" class="edit-field"><optgroup label="हिंदी + English (सबसे प्रचलित)"><option value="Noto Sans Devanagari" style="font-family:'Noto Sans Devanagari'">Noto Sans Devanagari</option><option value="Hind" style="font-family:'Hind'">Hind</option><option value="Mukta" style="font-family:'Mukta'">Mukta</option><option value="Poppins" style="font-family:'Poppins'">Poppins</option><option value="Baloo 2" style="font-family:'Baloo 2'">Baloo 2</option><option value="Kalam" style="font-family:'Kalam'">Kalam</option><option value="Yatra One" style="font-family:'Yatra One'">Yatra One</option><option value="Rozha One" style="font-family:'Rozha One'">Rozha One</option><option value="Tiro Devanagari Hindi" style="font-family:'Tiro Devanagari Hindi'">Tiro Devanagari Hindi</option><option value="Khand" style="font-family:'Khand'">Khand</option><option value="Amita" style="font-family:'Amita'">Amita</option><option value="Teko" style="font-family:'Teko'">Teko</option><option value="Eczar" style="font-family:'Eczar'">Eczar</option><option value="Rajdhani" style="font-family:'Rajdhani'">Rajdhani</option><option value="Martel" style="font-family:'Martel'">Martel</option><option value="Laila" style="font-family:'Laila'">Laila</option><option value="Palanquin" style="font-family:'Palanquin'">Palanquin</option><option value="Noto Serif Devanagari" style="font-family:'Noto Serif Devanagari'">Noto Serif Devanagari</option><option value="Inknut Antiqua" style="font-family:'Inknut Antiqua'">Inknut Antiqua</option><option value="Modak" style="font-family:'Modak'">Modak</option><option value="Jaini" style="font-family:'Jaini'">Jaini</option><option value="Arya" style="font-family:'Arya'">Arya</option><option value="Sura" style="font-family:'Sura'">Sura</option><option value="Kurale" style="font-family:'Kurale'">Kurale</option><option value="Vesper Libre" style="font-family:'Vesper Libre'">Vesper Libre</option><option value="Sahitya" style="font-family:'Sahitya'">Sahitya</option><option value="Sumana" style="font-family:'Sumana'">Sumana</option><option value="Rhodium Libre" style="font-family:'Rhodium Libre'">Rhodium Libre</option></optgroup><optgroup label="English / Stylish"><option value="Roboto" style="font-family:'Roboto'">Roboto</option><option value="Montserrat" style="font-family:'Montserrat'">Montserrat</option><option value="Oswald" style="font-family:'Oswald'">Oswald</option><option value="Inter" style="font-family:'Inter'">Inter</option><option value="Raleway" style="font-family:'Raleway'">Raleway</option><option value="Playfair Display" style="font-family:'Playfair Display'">Playfair Display</option><option value="Bebas Neue" style="font-family:'Bebas Neue'">Bebas Neue</option><option value="Anton" style="font-family:'Anton'">Anton</option><option value="Lobster" style="font-family:'Lobster'">Lobster</option><option value="Pacifico" style="font-family:'Pacifico'">Pacifico</option><option value="Dancing Script" style="font-family:'Dancing Script'">Dancing Script</option><option value="Bangers" style="font-family:'Bangers'">Bangers</option><option value="Cinzel" style="font-family:'Cinzel'">Cinzel</option><option value="Permanent Marker" style="font-family:'Permanent Marker'">Permanent Marker</option><option value="Cinzel Decorative" style="font-family:'Cinzel Decorative'">Cinzel Decorative</option><option value="Marcellus" style="font-family:'Marcellus'">Marcellus</option><option value="Forum" style="font-family:'Forum'">Forum</option><option value="Orbitron" style="font-family:'Orbitron'">Orbitron</option><option value="Audiowide" style="font-family:'Audiowide'">Audiowide</option><option value="Metal Mania" style="font-family:'Metal Mania'">Metal Mania</option></optgroup><optgroup label="Windows के अपने"><option value="Nirmala UI" style="font-family:'Nirmala UI'">Nirmala UI</option><option value="Segoe UI" style="font-family:'Segoe UI'">Segoe UI</option><option value="Arial Black" style="font-family:'Arial Black'">Arial Black</option><option value="Impact" style="font-family:'Impact'">Impact</option><option value="Mangal" style="font-family:'Mangal'">Mangal</option><option value="Aparajita" style="font-family:'Aparajita'">Aparajita</option><option value="Kokila" style="font-family:'Kokila'">Kokila</option><option value="Utsaah" style="font-family:'Utsaah'">Utsaah</option></optgroup></select></div>
+          <div class="drop-row"><span>Style</span><label style="font-size:12px;"><input type="checkbox" id="inpTextBold" checked /> <b>B</b> मोटा</label><label style="font-size:12px;"><input type="checkbox" id="inpTextItalic" /> <i>I</i> तिरछा</label></div>
+          <div class="drop-row"><span>कई रंग</span><select id="inpTextGrad" class="edit-field"><option value="none">एक रंग (ऊपर वाला Color)</option><option value="tiranga">🇮🇳 तिरंगा</option><option value="sunset">🌅 Sunset</option><option value="gold">🥇 Gold</option><option value="neon">💜 Neon</option><option value="ocean">🌊 Ocean</option><option value="fire">🔥 Fire</option><option value="rainbow">🌈 Rainbow</option><option value="rose">🌸 Rose</option><option value="green">🌿 Green</option></select></div>
+          <div class="drop-row"><span>Outline रंग</span><input type="color" id="inpTextStroke" value="#000000" /></div>
+          <div class="drop-row"><span>Outline मोटाई</span><input type="range" id="inpTextSW" min="0" max="16" step="1" value="4" /></div>
+          <div class="drop-row"><span>बाहरी लाइन रंग</span><input type="color" id="inpTextOut" value="#000000" /></div>
+          <div class="drop-row"><span>बाहरी लाइन मोटाई</span><input type="range" id="inpTextOW" min="0" max="12" step="1" value="0" /></div>
+          <div class="drop-row"><span>छाया</span><select id="inpTextShadow" class="edit-field"><option value="none">कोई नहीं</option><option value="soft">नरम छाया</option><option value="hard">गहरी छाया</option><option value="glow">चमक (Glow)</option></select></div>
+          <div class="drop-row"><span>छाया का रंग</span><input type="color" id="inpTextShc" value="#000000" /></div>
+          <div class="drop-row"><span>Background Template</span><select id="inpTextBgT" class="edit-field"><option value="none">कोई नहीं</option><option value="news">📰 News पट्टी (लाल)</option><option value="glass">🪟 Glass (काँच)</option><option value="ribbon">🎗️ केसरिया Ribbon</option><option value="frame">🖼️ सुनहरा Frame</option><option value="cinema">🎞️ Cinema काली पट्टी</option><option value="underline">➖ सुनहरी Underline</option><option value="tricolor">🇮🇳 तिरंगा पट्टी</option><option value="pill">💊 Pill (गोली)</option></select></div>
+          <div class="drop-row"><span>पीछे का डिब्बा</span><input type="color" id="inpTextBg" value="#000000" /></div>
+          <div class="drop-row"><span>डिब्बे की गहराई</span><input type="range" id="inpTextBga" min="0" max="1" step="0.05" value="0" /></div>
+          <div class="drop-row"><span>अक्षरों में दूरी</span><input type="range" id="inpTextSp" min="0" max="20" step="1" value="0" /></div>
+          <div class="drop-label">🎞️ फ़िल्मी Titles (चमकता सुनहरा + Animation)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;padding:2px 0 6px;"><button class="mini-pill text-preset" data-p="m1">🎞️ फ़िल्मी Gold Title</button><button class="mini-pill text-preset" data-p="m2">🔱 भक्ति Gold Shine</button><button class="mini-pill text-preset" data-p="m3">🎬 Epic हिंदी Title</button><button class="mini-pill text-preset" data-p="m4">🌌 Sci-Fi Ice Shine</button></div>
+          <div class="drop-label">🎨 रंगीन Layer Styles (अक्षर + बॉर्डर + परछाई + बाहरी लाइन)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;padding:2px 0 6px;"><button class="mini-pill text-preset" data-p="c1" title="Layer style" style="font-size:20px;font-weight:900;padding:2px 10px;color:#ffff33;-webkit-text-stroke:1.5px #ff77bb;text-shadow:2px 2px 0 #ff0066;">अ</button><button class="mini-pill text-preset" data-p="c2" title="Layer style" style="font-size:20px;font-weight:900;padding:2px 10px;color:#ffffff;-webkit-text-stroke:1.5px #ff00cc;text-shadow:2px 2px 0 #7b2cff;">अ</button><button class="mini-pill text-preset" data-p="c3" title="Layer style" style="font-size:20px;font-weight:900;padding:2px 10px;color:#ffe600;-webkit-text-stroke:1.5px #00a651;text-shadow:2px 2px 0 #003d1f;">अ</button><button class="mini-pill text-preset" data-p="c4" title="Layer style" style="font-size:20px;font-weight:900;padding:2px 10px;color:#ffffff;-webkit-text-stroke:1.5px #000000;text-shadow:2px 2px 0 #000000;">अ</button><button class="mini-pill text-preset" data-p="c5" title="Layer style" style="font-size:20px;font-weight:900;padding:2px 10px;color:#ffffff;-webkit-text-stroke:1.5px #e01616;text-shadow:2px 2px 0 #7a0000;">अ</button><button class="mini-pill text-preset" data-p="c6" title="Layer style" style="font-size:20px;font-weight:900;padding:2px 10px;color:#ffd86b;-webkit-text-stroke:1.5px #6b4a00;text-shadow:2px 2px 0 #2b1800;">अ</button><button class="mini-pill text-preset" data-p="c7" title="Layer style" style="font-size:20px;font-weight:900;padding:2px 10px;color:#e8f6ff;-webkit-text-stroke:1.5px #1e88ff;text-shadow:2px 2px 0 #002a6b;">अ</button><button class="mini-pill text-preset" data-p="c8" title="Layer style" style="font-size:20px;font-weight:900;padding:2px 10px;color:#b6ff3a;-webkit-text-stroke:1.5px #00c853;text-shadow:2px 2px 0 #003d14;">अ</button><button class="mini-pill text-preset" data-p="c9" title="Layer style" style="font-size:20px;font-weight:900;padding:2px 10px;color:#ffe259;-webkit-text-stroke:1.5px #ff5a00;text-shadow:2px 2px 0 #7a1800;">अ</button><button class="mini-pill text-preset" data-p="c10" title="Layer style" style="font-size:20px;font-weight:900;padding:2px 10px;color:#ffffff;-webkit-text-stroke:1.5px #a855f7;text-shadow:2px 2px 0 #3b0764;">अ</button></div>
+          <div class="drop-label">⚡ तैयार Style</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;padding:2px 0 6px;"><button class="mini-pill text-preset" data-p="yt">🎬 YouTube Title</button><button class="mini-pill text-preset" data-p="gold">🕉️ भक्ति / Gold</button><button class="mini-pill text-preset" data-p="reels">📱 Reels Caption</button><button class="mini-pill text-preset" data-p="neon">💡 Neon</button><button class="mini-pill text-preset" data-p="tiranga">🇮🇳 तिरंगा</button><button class="mini-pill text-preset" data-p="hand">✍️ हाथ की लिखावट</button><button class="mini-pill text-preset" data-p="news">📰 News पट्टी</button><button class="mini-pill text-preset" data-p="plain">Normal</button></div>
+          <div class="drop-row"><span>Text Animation</span><select id="inpTextAnim" class="edit-field"><option value="none">कोई नहीं</option><option value="fade">धीरे से आना (Fade)</option><option value="type">टाइप होना (Typewriter)</option><option value="up">नीचे से ऊपर Slide</option><option value="down">ऊपर से नीचे Slide</option><option value="left">बाएँ से Slide</option><option value="pop">उछलकर आना (Pop)</option><option value="zoom">Zoom होकर आना</option><option value="wave">लहराते अक्षर (Wave)</option><option value="glow">चमकता Glow</option><option value="shine">✨ चमक की लहर (Shine)</option><option value="cine">🎬 फ़िल्मी Title (धीरे उभरना)</option><option value="cineshine">🎞️ फ़िल्मी + चमकती सुनहरी लहर</option><option value="inout">🎭 धीरे आना + धीरे जाना (Star / Director नाम)</option><option value="roll">📜 नीचे से ऊपर चलना (Movie End Credits)</option><option value="ticker">📺 दाएँ से बाएँ चलना (News Ticker)</option></select></div>
         <div class="drop-row"><span>कब से (sec)</span><input type="number" id="inpTextFrom" class="edit-field edit-num" min="0" step="0.5" value="0" /></div>
           <div class="drop-row"><span>कब तक (खाली = अंत)</span><input type="number" id="inpTextTo" class="edit-field edit-num" min="0" step="0.5" /></div>
         </div>
@@ -364,8 +405,8 @@
     </div>
 
     <div class="menu-item">
-      <button class="menu-trigger">Animation</button>
-      <div class="dropdown">
+      <button class="menu-trigger">🖼️ Photo/Video Animation</button>
+      <div class="dropdown" id="ddAnim">
         <div class="drop-label">Animation किस पर लगे?</div>
         <div style="display:flex;gap:6px;">
           <button class="mini-pill active scope-btn" data-scope="one">सिर्फ़ चुनी हुई पर</button>
@@ -411,7 +452,7 @@
 
     <div class="menu-item">
       <button class="menu-trigger">🍃 Animation 2</button>
-      <div class="dropdown">
+      <div class="dropdown" id="ddAnim2">
         <div class="drop-label">किस पर लगे?</div>
         <div style="display:flex;gap:6px;">
           <button class="mini-pill active scope-btn" data-scope="one">सिर्फ़ चुनी हुई पर</button>
@@ -591,6 +632,7 @@
         <button class="t-btn do-redo" title="Redo (Ctrl+Y)">↷</button>
       </div>
       <span class="time-text" id="timeText">00:00 / 00:05</span>
+      <button class="t-btn trim-big" id="btnTlText" title="जहाँ video रुकी है वहीं Text लिखें">🔤 Text</button>
       <span class="help-chip" id="trimHelp">लाइन पर click करें → Split (S) → हिस्सा चुनकर Delete</span>
       <div class="tl-zoom-box">
         <span>Zoom</span>
@@ -604,6 +646,10 @@
 
     <div id="tlScroll" class="hidden"><div></div></div>
     <div class="tracks-area" id="tracksArea">
+      <div class="track-row seq-row" id="seqTextRow" style="display:none">
+        <div class="track-label">Text</div>
+        <div class="seq-strip" id="seqText"></div>
+      </div>
       <div class="track-row seq-row hidden" id="seqVideoRow">
         <div class="track-label">Video</div>
         <div class="seq-strip" id="seqVideo"></div>
@@ -673,7 +719,9 @@
   <!-- CDN-based LAME.js for full MP3 compatibility -->
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
 
-  <script>
+  <div id="textDock"><div id="textDockHead"><span>🔤 Text Panel</span><button class="mini-pill" id="btnCloseDock">✕</button></div><div id="textDockBody"></div></div>
+<div id="stageMenu"><button class="drop-btn" id="smAddText">🔤 यहाँ Text लिखें</button><button class="drop-btn" id="smOpenDock">📋 Text Panel खोलो</button></div>
+<script>
   (function () {
     const canvas = document.getElementById('stageCanvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -1081,7 +1129,7 @@
 
     const TL_MIN = 0.25, TL_MAX = 60;
     const tlBar = document.getElementById('tlScroll');
-    const tlParts = () => ['seqVideo', 'seqAudio', 'fullWrap'].map(id => document.getElementById(id));
+    const tlParts = () => ['seqText', 'seqVideo', 'seqAudio', 'fullWrap'].map(id => document.getElementById(id));
     let tlLeft = 0;
     const tlViewW = () => Math.max(100, document.getElementById('fullWrap').clientWidth);
     const tlPad = () => {
@@ -1248,6 +1296,7 @@
     });
     document.querySelectorAll('.fall-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (textFocus()) { notify('🔤 Text चुना है — Text की animation के लिए Text पर Right-click करें'); return; }
         const many = animTargets().some(c => c !== seq.clips[seq.cur]);
         if (many) remember();
         setAnim('fall', btn.dataset.fall);
@@ -1257,9 +1306,10 @@
         closeAllMenus();
       });
     });
-    document.getElementById('rngFall').addEventListener('input', e => setAnim('fallAmt', Number(e.target.value)));
+    document.getElementById('rngFall').addEventListener('input', e => { if (textFocus()) return; setAnim('fallAmt', Number(e.target.value)); });
     document.querySelectorAll('.anim-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (textFocus()) { notify('🔤 Text चुना है — Text की animation के लिए Text पर Right-click करें'); return; }
         const many = animTargets().some(c => c !== seq.clips[seq.cur]);
         if (many) remember();
         setAnim('anim', btn.dataset.anim);
@@ -1271,6 +1321,7 @@
     });
     let speedSaved = false;
     document.getElementById('rngAnimSpeed').addEventListener('input', e => {
+      if (textFocus()) return;
       if (!speedSaved && animTargets().some(c => c !== seq.clips[seq.cur])) { remember(); speedSaved = true; }
       setAnim('animSpeed', Number(e.target.value));
     });
@@ -1595,6 +1646,7 @@
     function pointerDown(cx, cy) {
       if (state.isExporting) return;
       const p = toCanvasXY(cx, cy);
+      if (!state.pickingColor && !state.blurDrawing && !state.cropMode) setFocus('media');
       if (state.pickingColor) {
         const px = Math.min(canvas.width-1, Math.max(0, Math.round(p.x)));
         const py = Math.min(canvas.height-1, Math.max(0, Math.round(p.y)));
@@ -2005,6 +2057,17 @@
       setTimeout(() => URL.revokeObjectURL(u), keepMs);
     }
 
+    let expT0 = 0;
+    function fmtLeft(sec) {
+      sec = Math.max(0, Math.round(sec));
+      const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), r = sec % 60;
+      return (h ? h + ' घंटा ' : '') + (m ? m + ' मिनट ' : '') + (h ? '' : r + ' सेकंड');
+    }
+    function etaText(pct) {
+      if (pct < 2 || !expT0) return ' · बाकी समय: गणना हो रही है...';
+      const el = (performance.now() - expT0) / 1000;
+      return ' · ⏳ बाकी: ' + fmtLeft(el * (100 - pct) / pct);
+    }
     window.exportFile = async function (cat, ext) {
       closeAllMenus();
       if (cat === 'image') {
@@ -2291,7 +2354,9 @@
       state.speed = Number(b.dataset.speed); applySpeed(); saveClip(); renderStrip();
       notify(state.speed === 1 ? '▶ Normal speed' : (state.speed < 1 ? '🐢 Slow motion ' : '🐇 Fast motion ') + state.speed + 'x');
     }));
-    state.texts = []; state.selText = -1;
+    state.texts = []; state.selText = -1; state.focus = 'media';
+    const textFocus = () => state.focus === 'text' && !!state.texts[state.selText];
+    function setFocus(k) { state.focus = k; if (k === 'media' && state.selText >= 0) { state.selText = -1; try { renderTextStrip(); } catch (e) {} } }
 
     function fadeLevel(t, dur) {
       let v = 1;
@@ -2318,6 +2383,68 @@
     }
 
     // ===== Animation 2: गिरते पत्ते, बारिश, बर्फ़ आदि =====
+    // ===== Text: Font, कई रंग, Outline, छाया, डिब्बा =====
+    const NOBOLD = new Set(['Anton', 'Bebas Neue', 'Lobster', 'Pacifico', 'Yatra One', 'Rozha One', 'Bangers', 'Permanent Marker', 'Tiro Devanagari Hindi', 'Arial Black', 'Impact', 'Modak', 'Jaini', 'Metal Mania', 'Audiowide', 'Marcellus', 'Forum', 'Kurale', 'Rhodium Libre']);
+    const GRADS = {
+      tiranga: ['#FF9933', '#FFFFFF', '#138808'], sunset: ['#ff512f', '#f09819', '#fff176'], gold: ['#fff1a8', '#f5c84c', '#b8860b', '#f5c84c'],
+      neon: ['#00f5ff', '#a855f7', '#ff2bd6'], ocean: ['#00c6ff', '#0072ff'], fire: ['#ffe259', '#ff7a18', '#e11d48'],
+      rainbow: ['#ef4444', '#f59e0b', '#facc15', '#22c55e', '#3b82f6', '#a855f7'], rose: ['#fbc2eb', '#a18cd1'], green: ['#d4fc79', '#96e6a1']
+    };
+    const fontStr = o => `${o.italic ? 'italic ' : ''}${(o.bold === false || NOBOLD.has(o.font)) ? '' : 'bold '}${o.size}px ${o.font ? `"${o.font}", ` : ''}"Noto Sans Devanagari", "Nirmala UI", sans-serif`;
+    const fontSeen = new Set();
+    function ensureFont(o) {
+      const key = fontStr(o) + '|' + o.text;
+      if (fontSeen.has(key)) return;
+      fontSeen.add(key);
+      if (document.fonts && document.fonts.load) document.fonts.load(fontStr(o), o.text).catch(() => {});
+    }
+    const hexRgb = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+    function shineStops(cols, pos) {
+      const rgb = cols.map(hexRgb), out = [];
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24, f = t * (rgb.length - 1), a = Math.floor(f), b = Math.min(rgb.length - 1, a + 1), k = f - a;
+        const d = Math.max(0, 1 - Math.abs(t - pos) / 0.14), m = d * d * 0.95;
+        out.push([t, 'rgb(' + [0, 1, 2].map(j => Math.round((rgb[a][j] + (rgb[b][j] - rgb[a][j]) * k) * (1 - m) + 255 * m)).join(',') + ')']);
+      }
+      return out;
+    }
+    function drawBgT(kind, x, y, bw, bh, pad, size, W) {
+      const L = x - bw / 2 - pad, R = x + bw / 2 + pad, T = y - bh / 2 - pad * 0.3, B = y + bh / 2 + pad * 0.3, M = (T + B) / 2;
+      if (kind === 'news') {
+        ctx.fillStyle = '#c1121f'; ctx.fillRect(L, T, R - L, B - T);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(L - size * 0.22, T, size * 0.22, B - T);
+        ctx.fillStyle = '#7f0a13'; ctx.fillRect(L, B - size * 0.06, R - L, size * 0.06);
+      } else if (kind === 'glass') {
+        roundBox(L, T, R - L, B - T, size * 0.3); ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2; ctx.stroke();
+      } else if (kind === 'ribbon') {
+        const g = ctx.createLinearGradient(L, 0, R, 0); g.addColorStop(0, '#ff9933'); g.addColorStop(1, '#ff6a00');
+        ctx.beginPath(); ctx.moveTo(L - size * 0.5, M); ctx.lineTo(L, T); ctx.lineTo(R, T); ctx.lineTo(R + size * 0.5, M); ctx.lineTo(R, B); ctx.lineTo(L, B); ctx.closePath();
+        ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#ffd36b'; ctx.lineWidth = 2; ctx.stroke();
+      } else if (kind === 'frame') {
+        const g = ctx.createLinearGradient(L, T, R, B); ['#fff1a8', '#b8860b', '#f5c84c', '#8a6508'].forEach((c, n) => g.addColorStop(n / 3, c));
+        ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(L, T, R - L, B - T);
+        ctx.strokeStyle = g; ctx.lineWidth = Math.max(3, size * 0.06); ctx.strokeRect(L, T, R - L, B - T);
+        ctx.lineWidth = 1.5; ctx.strokeRect(L + size * 0.15, T + size * 0.15, R - L - size * 0.3, B - T - size * 0.3);
+      } else if (kind === 'cinema') {
+        const t = T - pad * 0.6, h = (B - T) + pad * 1.2;
+        ctx.fillStyle = 'rgba(0,0,0,0.72)'; ctx.fillRect(0, t, W, h);
+        ctx.fillStyle = '#f5c84c'; ctx.fillRect(0, t, W, 2); ctx.fillRect(0, t + h - 2, W, 2);
+      } else if (kind === 'underline') {
+        const g = ctx.createLinearGradient(L, 0, R, 0); g.addColorStop(0, 'rgba(245,200,76,0)'); g.addColorStop(0.5, '#f5c84c'); g.addColorStop(1, 'rgba(245,200,76,0)');
+        ctx.fillStyle = g; ctx.fillRect(L, B - size * 0.02, R - L, Math.max(3, size * 0.07));
+      } else if (kind === 'tricolor') {
+        const w3 = (R - L) / 3, hh = Math.max(4, size * 0.09);
+        ['#FF9933', '#FFFFFF', '#138808'].forEach((c, n) => { ctx.fillStyle = c; ctx.fillRect(L + w3 * n, B, w3 + 1, hh); });
+      } else if (kind === 'pill') {
+        roundBox(L, T, R - L, B - T, (B - T) / 2); ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fill();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+      }
+    }
+    function roundBox(x, y, w, h, r) {
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
     const frand = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
     function drawFall(type, amt) {
       const W = canvas.width, H = canvas.height, m = Math.min(W, H);
@@ -2422,23 +2549,39 @@
       ctx.restore();
     }
 
+    const SEG = (typeof Intl !== 'undefined' && Intl.Segmenter) ? new Intl.Segmenter('hi', { granularity: 'grapheme' }) : null;
+    const gr = str => (SEG ? Array.from(SEG.segment(str), x => x.segment) : Array.from(str));
+    const hasDev = str => /[\u0900-\u097F]/.test(str);
     function drawOverlays() {
       textBoxes.length = 0;
       if (state.fx === 'cinematic' && state.mediaType && !state.cropMode) drawCinematic();
       if (state.fall && state.fall !== 'none' && state.mediaType && !state.cropMode) drawFall(state.fall, state.fallAmt || 1);
       state.texts.forEach((o, i) => {
+        if (i === state.editingText) return;
         const now = globalTime();
         if (now < o.from - 0.01 || (o.to > 0 && now > o.to)) return;
         const lines = o.text.split('\n'), x = o.x * canvas.width, y = o.y * canvas.height, lh = o.size * 1.3;
         ctx.save();
-        ctx.font = `bold ${o.size}px "Noto Sans Devanagari", "Nirmala UI", sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(3, o.size / 8);
-        ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.fillStyle = o.color;
+        ensureFont(o);
+        ctx.font = fontStr(o);
+        if ('letterSpacing' in ctx) ctx.letterSpacing = hasDev(o.text) ? '0px' : (o.sp || 0) + 'px';
+        const swv = o.sw === undefined ? Math.max(3, o.size / 8) : o.sw;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(0.1, swv);
+        ctx.strokeStyle = o.stroke || 'rgba(0,0,0,0.75)'; ctx.fillStyle = o.color;
+        const owv = o.ow || 0;
+        const strokeIt = (t, a, b) => {
+          if (owv > 0) { ctx.save(); ctx.lineWidth = swv + owv * 2; ctx.strokeStyle = o.out || '#000000'; ctx.strokeText(t, a, b); ctx.restore(); }
+          if (swv > 0) ctx.strokeText(t, a, b);
+        };
+        const shd = o.shadow || 'none';
+        if (shd === 'soft') { ctx.shadowColor = o.shc && o.shc !== '#000000' ? o.shc : 'rgba(0,0,0,0.65)'; ctx.shadowBlur = o.size * 0.22; ctx.shadowOffsetY = o.size * 0.06; }
+        else if (shd === 'hard') { ctx.shadowColor = o.shc || 'rgba(0,0,0,0.9)'; ctx.shadowOffsetX = o.size * 0.06; ctx.shadowOffsetY = o.size * 0.06; }
+        else if (shd === 'glow') { ctx.shadowColor = (GRADS[o.grad] || [o.color])[0]; ctx.shadowBlur = o.size * 0.5; }
         // Text Animation
         const tAnim = o.anim || 'none', liveT = state.isPlaying || state.isExporting || state.capturingGif;
         const lt = liveT ? Math.max(0, now - o.from) : 99, tt = liveT ? now : performance.now() / 1000;
         const u = Math.min(1, lt / 0.8), eo = 1 - Math.pow(1 - u, 3);
-        const total = lines.reduce((n, l) => n + l.length, 0);
+        const total = lines.reduce((n, l) => n + gr(l).length, 0);
         let left = total, tdx = 0, tdy = 0, tsc = 1, tal = 1;
         if (tAnim === 'fade') tal = eo;
         else if (tAnim === 'up') { tdy = (1 - eo) * canvas.height * 0.1; tal = eo; }
@@ -2447,32 +2590,68 @@
         else if (tAnim === 'pop') tsc = Math.max(0.01, 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2));
         else if (tAnim === 'zoom') { tsc = 0.4 + 0.6 * eo; tal = eo; }
         else if (tAnim === 'type') left = liveT ? Math.floor(Math.min(1, lt / Math.max(0.6, total * 0.07)) * total) : total;
+        else if (tAnim === 'cine' || tAnim === 'cineshine') {
+          tal = Math.min(1, lt / 1.4); tsc = 0.9 + 0.1 * Math.min(1, lt / 4.5);
+          if ('letterSpacing' in ctx && !hasDev(o.text)) ctx.letterSpacing = ((o.sp || 0) + (1 - Math.min(1, lt / 3.5)) * o.size * 0.28) + 'px';
+        }
+        else if (tAnim === 'inout' || tAnim === 'roll' || tAnim === 'ticker') {
+          const endT = o.to > 0 ? o.to : outTotal(), durT = Math.max(0.3, endT - o.from), ltR = Math.max(0, now - o.from), pr = Math.min(1, ltR / durT);
+          if (tAnim === 'inout') tal = Math.max(0, Math.min(1, ltR / 0.8, (endT - now) / 0.8));
+          else if (tAnim === 'roll') { const a0 = canvas.height * 1.1 - y, a1 = -canvas.height * 0.1 - y; tdy = a0 + (a1 - a0) * pr; }
+          else { const aw = Math.max(...lines.map(l => l.length)) * o.size * 0.6, a0 = canvas.width + aw / 2 - x, a1 = -aw / 2 - x; tdx = a0 + (a1 - a0) * pr; }
+        }
         else if (tAnim === 'glow') { ctx.shadowColor = o.color; ctx.shadowBlur = o.size * (0.3 + 0.25 * Math.sin(tt * 3)); }
         ctx.globalAlpha = tal;
-        ctx.translate(x + tdx, y + tdy); ctx.scale(tsc, tsc); ctx.translate(-x, -y);
+        ctx.translate(x + tdx, y + tdy); ctx.scale(tsc, tsc); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.translate(-x, -y);
+        const bw = Math.max(...lines.map(l => ctx.measureText(l).width)), pad = o.size * 0.35, bh = lh * lines.length;
+        if (o.bgt && o.bgt !== 'none') { ctx.save(); ctx.shadowColor = 'transparent'; drawBgT(o.bgt, x, y, bw, bh, pad, o.size, canvas.width); ctx.restore(); }
+        if (o.bga > 0) {
+          ctx.save(); ctx.shadowColor = 'transparent'; ctx.globalAlpha = tal * o.bga; ctx.fillStyle = o.bg || '#000000';
+          roundBox(x - bw / 2 - pad, y - bh / 2 - pad * 0.3, bw + pad * 2, bh + pad * 0.6, o.size * 0.25); ctx.fill(); ctx.restore();
+        }
         let w = 0;
         lines.forEach((line, k) => {
           const ly = y + (k - (lines.length - 1) / 2) * lh;
           const fullW = ctx.measureText(line).width;
+          const gs = GRADS[o.grad], shiny = tAnim === 'shine' || tAnim === 'cineshine';
+          if (gs || shiny) {
+            const g = ctx.createLinearGradient(x - fullW / 2, ly, x + fullW / 2, ly);
+            if (shiny) shineStops(gs || [o.color, o.color], ((tt * 0.45) % 1.5) - 0.25).forEach(([t, c]) => g.addColorStop(t, c));
+            else gs.forEach((c, n) => g.addColorStop(n / (gs.length - 1), c));
+            ctx.fillStyle = g;
+          } else ctx.fillStyle = o.color;
           if (tAnim === 'wave') {
             ctx.textAlign = 'left'; let cx = x - fullW / 2;
-            Array.from(line).forEach((chr, n) => {
+            const parts = gr(line);
+            parts.forEach((chr, n) => {
               const yy = ly + Math.sin(tt * 4 + n * 0.55) * o.size * 0.14;
-              ctx.strokeText(chr, cx, yy); ctx.fillText(chr, cx, yy); cx += ctx.measureText(chr).width;
+              const px = cx + ctx.measureText(parts.slice(0, n).join('')).width;
+              strokeIt(chr, px, yy); ctx.fillText(chr, px, yy);
             });
             ctx.textAlign = 'center';
           } else {
-            const shown = line.slice(0, Math.max(0, left)); left -= line.length;
-            if (tAnim === 'type') { ctx.textAlign = 'left'; ctx.strokeText(shown, x - fullW / 2, ly); ctx.fillText(shown, x - fullW / 2, ly); ctx.textAlign = 'center'; }
-            else { ctx.strokeText(line, x, ly); ctx.fillText(line, x, ly); }
+            const gl = gr(line), shown = gl.slice(0, Math.max(0, left)).join(''); left -= gl.length;
+            if (tAnim === 'type') { ctx.textAlign = 'left'; strokeIt(shown, x - fullW / 2, ly); ctx.fillText(shown, x - fullW / 2, ly); ctx.textAlign = 'center'; }
+            else { strokeIt(line, x, ly); ctx.fillText(line, x, ly); }
           }
           w = Math.max(w, fullW);
         });
         const h = lh * lines.length;
-        textBoxes.push({ i, x: x - w / 2, y: y - h / 2, w, h });
+        textBoxes.push({ i, x: x - w / 2, y: y - h / 2, w, h, cx: x, cy: y, rot: o.rot || 0 });
         if (i === state.selText && !state.isExporting && !state.isPlaying) {
           ctx.lineWidth = 1.5; ctx.strokeStyle = '#38bdf8'; ctx.setLineDash([5, 4]);
           ctx.strokeRect(x - w / 2 - 6, y - h / 2 - 4, w + 12, h + 8);
+          ctx.setLineDash([]); ctx.shadowColor = 'transparent'; ctx.globalAlpha = 1;
+          const HR2 = 9, topY = y - h / 2 - 4;
+          ctx.beginPath(); ctx.moveTo(x, topY); ctx.lineTo(x, topY - 36); ctx.stroke();
+          [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => {
+            ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#0c1a2e'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.rect(x + sx * (w / 2 + 6) - HR2, y + sy * (h / 2 + 4) - HR2, HR2 * 2, HR2 * 2); ctx.fill(); ctx.stroke();
+          });
+          ctx.beginPath(); ctx.arc(x, topY - 36, HR2 + 2, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0c1a2e'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+          ctx.fillText('↻', x, topY - 35);
         }
         ctx.restore();
       });
@@ -2485,61 +2664,291 @@
     }
 
     function refreshTextPanel() {
+      renderTextStrip();
       const list = $('textList'); list.innerHTML = '';
       state.texts.forEach((o, i) => {
         const b = document.createElement('button');
         b.className = 'drop-btn' + (i === state.selText ? ' active' : '');
         b.textContent = '🔤 ' + o.text.replace(/\n/g, ' ').slice(0, 28);
-        b.addEventListener('click', () => { state.selText = i; refreshTextPanel(); });
+        b.addEventListener('click', () => { state.selText = i; state.focus = 'text'; refreshTextPanel(); });
         list.appendChild(b);
       });
       const o = state.texts[state.selText];
       if (!o) return;
       $('inpText').value = o.text; $('inpTextSize').value = o.size; $('inpTextColor').value = o.color;
       $('inpTextFrom').value = o.from; $('inpTextTo').value = o.to || ''; $('inpTextAnim').value = o.anim || 'none';
+      $('inpTextOut').value = o.out || '#000000'; $('inpTextOW').value = o.ow || 0; $('inpTextShc').value = o.shc || '#000000'; $('inpTextBgT').value = o.bgt || 'none';
+      $('inpTextFont').value = o.font || 'Noto Sans Devanagari'; $('inpTextBold').checked = o.bold !== false; $('inpTextItalic').checked = !!o.italic;
+      $('inpTextGrad').value = o.grad || 'none'; $('inpTextStroke').value = o.stroke || '#000000';
+      $('inpTextSW').value = o.sw === undefined ? Math.max(3, Math.round(o.size / 8)) : o.sw; $('inpTextShadow').value = o.shadow || 'none';
+      $('inpTextRot').value = o.rot || 0; $('inpTextBg').value = o.bg || '#000000'; $('inpTextBga').value = o.bga || 0; $('inpTextSp').value = o.sp || 0;
     }
 
     function readTextForm() {
       return {
         text: $('inpText').value.trim(), size: Number($('inpTextSize').value), color: $('inpTextColor').value, anim: $('inpTextAnim').value,
-        from: Math.max(0, Number($('inpTextFrom').value) || 0), to: Math.max(0, Number($('inpTextTo').value) || 0)
+        out: $('inpTextOut').value, ow: Number($('inpTextOW').value), shc: $('inpTextShc').value, bgt: $('inpTextBgT').value,
+        font: $('inpTextFont').value, bold: $('inpTextBold').checked, italic: $('inpTextItalic').checked, grad: $('inpTextGrad').value,
+        stroke: $('inpTextStroke').value, sw: Number($('inpTextSW').value), shadow: $('inpTextShadow').value,
+        bg: $('inpTextBg').value, bga: Number($('inpTextBga').value), sp: Number($('inpTextSp').value),
+        rot: Number($('inpTextRot').value) || 0, from: Math.max(0, Number($('inpTextFrom').value) || 0), to: Math.max(0, Number($('inpTextTo').value) || 0)
       };
     }
     $('btnAddText').addEventListener('click', () => {
       const f = readTextForm();
       if (!f.text) { notify('⚠️ पहले text लिखो'); return; }
       state.texts.push(Object.assign({ x: 0.5, y: 0.85 }, f));
-      state.selText = state.texts.length - 1;
+      state.selText = state.texts.length - 1; state.focus = 'text';
       refreshTextPanel(); notify('🔤 Text जुड़ गया');
     });
-    ['inpText', 'inpTextSize', 'inpTextColor', 'inpTextAnim', 'inpTextFrom', 'inpTextTo'].forEach(id => {
+    ['inpText', 'inpTextRot', 'inpTextSize', 'inpTextColor', 'inpTextAnim', 'inpTextFont', 'inpTextBold', 'inpTextItalic', 'inpTextGrad', 'inpTextStroke', 'inpTextSW', 'inpTextShadow', 'inpTextBg', 'inpTextBga', 'inpTextSp', 'inpTextOut', 'inpTextOW', 'inpTextShc', 'inpTextBgT', 'inpTextFrom', 'inpTextTo'].forEach(id => {
       $(id).addEventListener('input', () => {
         const o = state.texts[state.selText], f = readTextForm();
-        if (o && f.text) Object.assign(o, f);
+        if (o && f.text) { Object.assign(o, f); renderTextStrip(); }
       });
       $(id).addEventListener('change', refreshTextPanel);
     });
+    const TEXT_PRESETS = {
+      yt: { font: 'Anton', bold: false, italic: false, color: '#ffffff', grad: 'none', stroke: '#000000', sw: 8, shadow: 'hard', bga: 0, sp: 1, size: 64 },
+      gold: { font: 'Yatra One', bold: false, italic: false, color: '#f5c84c', grad: 'gold', stroke: '#4a0d00', sw: 5, shadow: 'soft', bga: 0, sp: 1, size: 56 },
+      reels: { font: 'Poppins', bold: true, italic: false, color: '#ffffff', grad: 'none', stroke: '#000000', sw: 0, shadow: 'none', bg: '#000000', bga: 0.65, sp: 0, size: 40 },
+      neon: { font: 'Khand', bold: true, italic: false, color: '#00f5ff', grad: 'neon', stroke: '#000000', sw: 0, shadow: 'glow', bga: 0, sp: 3, size: 60 },
+      tiranga: { font: 'Poppins', bold: true, italic: false, color: '#ffffff', grad: 'tiranga', stroke: '#000000', sw: 5, shadow: 'soft', bga: 0, sp: 2, size: 56 },
+      hand: { font: 'Kalam', bold: true, italic: false, color: '#fff6c8', grad: 'none', stroke: '#000000', sw: 3, shadow: 'soft', bga: 0, sp: 0, size: 46 },
+      news: { font: 'Hind', bold: true, italic: false, color: '#ffffff', grad: 'none', stroke: '#000000', sw: 0, shadow: 'none', bg: '#c1121f', bga: 0.92, sp: 0, size: 38 },
+      plain: { font: 'Noto Sans Devanagari', bold: true, italic: false, color: '#ffffff', grad: 'none', stroke: '#000000', sw: 4, shadow: 'none', bga: 0, sp: 0, size: 42 },
+      m1: { font: 'Cinzel Decorative', bold: true, italic: false, color: '#f5c84c', grad: 'gold', stroke: '#3a2200', sw: 3, shadow: 'soft', sp: 8, size: 84, anim: 'cineshine' },
+      m2: { font: 'Yatra One', bold: false, italic: false, color: '#f5c84c', grad: 'gold', stroke: '#4a0d00', sw: 4, shadow: 'soft', sp: 3, size: 80, anim: 'cineshine' },
+      m3: { font: 'Rozha One', bold: false, italic: false, color: '#f5c84c', grad: 'gold', stroke: '#3a0d00', sw: 4, shadow: 'hard', shc: '#2a0800', sp: 4, size: 82, anim: 'cine' },
+      m4: { font: 'Audiowide', bold: false, italic: false, color: '#9be7ff', grad: 'ocean', stroke: '#001a33', sw: 2, shadow: 'glow', sp: 6, size: 70, anim: 'shine' },
+      c1: { color: '#ffff33', grad: 'none', stroke: '#ff77bb', sw: 5, shadow: 'hard', shc: '#ff0066', out: '#ffffff', ow: 2, _c: 1 },
+      c2: { color: '#ffffff', grad: 'none', stroke: '#ff00cc', sw: 5, shadow: 'hard', shc: '#7b2cff', out: '#ffffff', ow: 2, _c: 1 },
+      c3: { color: '#ffe600', grad: 'none', stroke: '#00a651', sw: 5, shadow: 'hard', shc: '#003d1f', out: '#ffffff', ow: 2, _c: 1 },
+      c4: { color: '#ffffff', grad: 'none', stroke: '#000000', sw: 5, shadow: 'hard', shc: '#000000', out: '#ffffff', ow: 2, _c: 1 },
+      c5: { color: '#ffffff', grad: 'none', stroke: '#e01616', sw: 5, shadow: 'hard', shc: '#7a0000', out: '#ffffff', ow: 2, _c: 1 },
+      c6: { color: '#ffd86b', grad: 'none', stroke: '#6b4a00', sw: 5, shadow: 'hard', shc: '#2b1800', out: '#ffffff', ow: 2, _c: 1 },
+      c7: { color: '#e8f6ff', grad: 'none', stroke: '#1e88ff', sw: 5, shadow: 'hard', shc: '#002a6b', out: '#ffffff', ow: 2, _c: 1 },
+      c8: { color: '#b6ff3a', grad: 'none', stroke: '#00c853', sw: 5, shadow: 'hard', shc: '#003d14', out: '#ffffff', ow: 2, _c: 1 },
+      c9: { color: '#ffe259', grad: 'none', stroke: '#ff5a00', sw: 5, shadow: 'hard', shc: '#7a1800', out: '#ffffff', ow: 2, _c: 1 },
+      c10: { color: '#ffffff', grad: 'none', stroke: '#a855f7', sw: 5, shadow: 'hard', shc: '#3b0764', out: '#ffffff', ow: 2, _c: 1 }
+    };
+    const PRESET_IDS = { font: 'inpTextFont', color: 'inpTextColor', grad: 'inpTextGrad', stroke: 'inpTextStroke', sw: 'inpTextSW', shadow: 'inpTextShadow', shc: 'inpTextShc', out: 'inpTextOut', ow: 'inpTextOW', bg: 'inpTextBg', bga: 'inpTextBga', bgt: 'inpTextBgT', sp: 'inpTextSp', size: 'inpTextSize', anim: 'inpTextAnim' };
+    document.querySelectorAll('.text-preset').forEach(b => b.addEventListener('click', () => {
+      const t = Object.assign(TEXT_PRESETS[b.dataset.p]._c ? {} : { shc: '#000000', out: '#000000', ow: 0, bgt: 'none', anim: 'none', bga: 0 }, TEXT_PRESETS[b.dataset.p]);
+      Object.keys(PRESET_IDS).forEach(k => { if (t[k] !== undefined) $(PRESET_IDS[k]).value = t[k]; });
+      if (t.bold !== undefined) $('inpTextBold').checked = t.bold;
+      if (t.italic !== undefined) $('inpTextItalic').checked = t.italic;
+      if (state.texts[state.selText]) { remember(); $('inpText').dispatchEvent(new Event('input')); notify('⚡ Style लग गया'); }
+      else notify('⚡ Style चुन लिया — अब text लिखकर "➕ Text जोड़ो" दबाएँ');
+    }));
     $('btnDelText').addEventListener('click', () => {
       if (!state.texts[state.selText]) { notify('⚠️ पहले text चुनो'); return; }
       state.texts.splice(state.selText, 1); state.selText = -1; $('inpText').value = ''; refreshTextPanel();
     });
 
+    // ===== Text Dock + preview पर सीधे Text =====
+    const dock = $('textDock');
+    $('textDockBody').append($('textPanelWrap'), $('btnAddText'), $('textList'), $('btnDelText'));
+    function openTextDock(focus) {
+      dock.classList.add('open');
+      if (focus) { $('inpText').focus(); $('inpText').select(); }
+    }
+    $('btnCloseDock').addEventListener('click', () => dock.classList.remove('open'));
+    $('btnOpenTextDock').addEventListener('click', () => { closeAllMenus(); openTextDock(true); });
+    (() => {
+      let d = null;
+      $('textDockHead').addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        const r = dock.getBoundingClientRect(); d = { dx: e.clientX - r.left, dy: e.clientY - r.top }; e.preventDefault();
+      });
+      window.addEventListener('pointermove', e => {
+        if (!d) return;
+        dock.style.left = Math.max(0, Math.min(innerWidth - 120, e.clientX - d.dx)) + 'px'; dock.style.top = Math.max(0, Math.min(innerHeight - 60, e.clientY - d.dy)) + 'px'; dock.style.right = 'auto';
+      });
+      window.addEventListener('pointerup', () => { d = null; });
+    })();
+    function addTextHere(nx, ny) {
+      if (!state.mediaType) { notify('⚠️ पहले photo/video खोलें'); return; }
+      stopPlay();
+      const f = readTextForm(), from = Math.max(0, globalTime()), total = outTotal();
+      const o = Object.assign({ x: nx, y: ny }, f, { text: 'यहाँ लिखें', from, to: total - from > 1 ? Math.min(total, from + 4) : 0 });
+      state.texts.push(o); state.selText = state.texts.length - 1; state.focus = 'text';
+      refreshTextPanel(); notify('🔤 Text जुड़ गया — बदलने के लिए TEXT पट्टी के डिब्बे पर Right-click करें');
+    }
+    $('btnTlText').addEventListener('click', () => addTextHere(0.5, 0.82));
+    const stageMenu = $('stageMenu');
+    let stagePos = { x: 0.5, y: 0.8 };
+    const hideStageMenu = () => stageMenu.classList.remove('open');
+    $('stageCanvas').addEventListener('contextmenu', e => {
+      e.preventDefault();
+      const pt = toCanvasXY(e.clientX, e.clientY); stagePos = { x: pt.x / canvas.width, y: pt.y / canvas.height };
+      const tHit = textHitAt(pt, 6);
+      if (tHit) { e.stopPropagation(); hideStageMenu(); openTextMenu(e.clientX, e.clientY, tHit.i); return; }
+      stageMenu.style.left = Math.min(e.clientX, innerWidth - 220) + 'px'; stageMenu.style.top = Math.min(e.clientY, innerHeight - 100) + 'px';
+      stageMenu.classList.add('open');
+    });
+    $('smAddText').addEventListener('click', () => { hideStageMenu(); addTextHere(stagePos.x, stagePos.y); });
+    $('smOpenDock').addEventListener('click', () => { hideStageMenu(); openTextDock(false); });
+    window.addEventListener('mousedown', e => { if (!stageMenu.contains(e.target)) hideStageMenu(); }, true);
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') hideStageMenu(); });
+    $('stageCanvas').addEventListener('dblclick', e => {
+      if (state.cropMode || state.pickingColor) return;
+      const pt = toCanvasXY(e.clientX, e.clientY);
+      const hit = textHitAt(pt, 4);
+      if (hit) startInlineEdit(hit.i);
+    });
+
+    // ===== Text पर Right-click = उसी box में Animation + Animation menus सिर्फ़ चुनी चीज़ पर =====
+    function previewText(o) {
+      stopPlay();
+      seekOut(Math.min(o.from, Math.max(0, outTotal() - 0.1))).then(startPlay);
+    }
+    function setTextAnim(i, val, preview) {
+      const o = state.texts[i]; if (!o) return;
+      o.anim = val; $('inpTextAnim').value = val;
+      renderTextStrip(); refreshTextPanel();
+      if (preview && val !== 'none') previewText(o);
+      notify('🔤 Text Animation: ' + (Array.from($('inpTextAnim').options).find(x => x.value === val) || {}).textContent);
+    }
+    function textAnimOptions() { return Array.from($('inpTextAnim').options); }
+    function openTextMenu(x, y, i) {
+      const o = state.texts[i]; if (!o) return;
+      closeCtx(); stopPlay(); state.selText = i; state.focus = 'text'; refreshTextPanel();
+      openTextDock(false);
+      dock.scrollTop = 0;
+    }
+    // Text Animation वाली पंक्ति Text Panel में सबसे ऊपर
+    (() => {
+      const row = $('inpTextAnim').closest('.drop-row'), wrap = $('textPanelWrap');
+      row.style.cssText = 'flex-direction:column;align-items:stretch;gap:4px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;margin-bottom:6px;';
+      row.firstElementChild.textContent = '🎬 Text Animation (सबसे ऊपर चुनें)';
+      row.firstElementChild.style.cssText = 'color:var(--accent);font-weight:800;';
+      wrap.insertBefore(row, wrap.firstChild);
+      wrap.insertBefore($('rowTextRot'), row.nextSibling);
+      $('inpTextAnim').addEventListener('change', () => {
+        const o = state.texts[state.selText];
+        if (o && o.anim && o.anim !== 'none') previewText(o);
+      });
+    })();
+    function syncAnimMenus() {
+      const t = textFocus();
+      [['ddAnim', 'text'], ['ddAnim2', 'note']].forEach(([id, kind]) => {
+        const dd = $(id);
+        let pane = dd.querySelector('.txpane');
+        if (!pane) { pane = document.createElement('div'); pane.className = 'txpane'; dd.appendChild(pane); }
+        Array.from(dd.children).forEach(ch => { if (ch !== pane) ch.classList.toggle('tx-hide', t); });
+        pane.classList.toggle('tx-hide', !t);
+        pane.innerHTML = '';
+        if (!t) return;
+        const o = state.texts[state.selText];
+        if (kind === 'note') {
+          const n = document.createElement('div'); n.className = 'drop-row'; n.style.cssText = 'white-space:normal;line-height:1.5;max-width:250px;';
+          n.textContent = '🔤 अभी Text चुना है, इसलिए यह मेनू बंद है। यह पूरी photo/video वाले effects हैं। इन्हें लगाने के लिए पहले photo/video पर click करें।';
+          pane.appendChild(n); return;
+        }
+        const h = document.createElement('div'); h.className = 'drop-label'; h.textContent = '🔤 Text Animation (सिर्फ़ चुने Text पर)'; pane.appendChild(h);
+        textAnimOptions().forEach(op => {
+          const b = document.createElement('button');
+          b.className = 'drop-btn' + ((o.anim || 'none') === op.value ? ' active' : '');
+          b.textContent = op.textContent;
+          b.addEventListener('click', () => { setTextAnim(state.selText, op.value, true); closeAllMenus(); });
+          pane.appendChild(b);
+        });
+      });
+    }
+    document.querySelectorAll('#ddAnim, #ddAnim2').forEach(dd => dd.parentNode.querySelector('.menu-trigger').addEventListener('click', syncAnimMenus, true));
+
+    // ===== Text पर double-click = सीधे preview पर लिखें =====
+    state.editingText = -1;
+    let inlineTa = null;
+    function endInlineEdit() {
+      if (!inlineTa) return;
+      const ta = inlineTa, o = state.texts[state.editingText], old = ta._old;
+      inlineTa = null; state.editingText = -1;
+      ta.remove();
+      if (o) { if (!ta.value.trim()) o.text = old; else o.text = ta.value; }
+      refreshTextPanel(); notify('✏️ Text बदल गया');
+    }
+    function startInlineEdit(i) {
+      const o = state.texts[i]; if (!o) return;
+      endInlineEdit(); stopPlay();
+      state.selText = i; state.focus = 'text'; refreshTextPanel();
+      const ta = document.createElement('textarea');
+      ta._old = o.text; ta.value = o.text; ta.wrap = 'off'; ta.spellcheck = false;
+      const place = () => {
+        const r = canvas.getBoundingClientRect(), k = r.width / canvas.width, fs = Math.max(14, o.size * k), lines = ta.value.split('\n').length;
+        ta.style.font = `${o.italic ? 'italic ' : ''}${(o.bold === false || NOBOLD.has(o.font)) ? '' : 'bold '}${fs}px "${o.font || 'Noto Sans Devanagari'}", "Noto Sans Devanagari", "Nirmala UI", sans-serif`;
+        ta.style.lineHeight = '1.3';
+        ta.style.width = '40px'; ta.style.width = Math.min(innerWidth - 30, Math.max(120, ta.scrollWidth + 28)) + 'px';
+        ta.style.height = (lines * fs * 1.3 + 16) + 'px';
+        ta.style.left = (r.left + o.x * canvas.width * k) + 'px'; ta.style.top = (r.top + o.y * canvas.height * k) + 'px';
+      };
+      ta.style.cssText = 'position:fixed;transform:translate(-50%,-50%);z-index:950;text-align:center;resize:none;overflow:hidden;white-space:pre;padding:4px 10px;border-radius:8px;border:2px solid #facc15;outline:none;user-select:text;-webkit-user-select:text;background:rgba(0,0,0,0.72);color:' + o.color + ';';
+      document.body.appendChild(ta); state.editingText = i; inlineTa = ta; place();
+      ta.addEventListener('input', () => { o.text = ta.value || ' '; place(); });
+      ta.addEventListener('blur', endInlineEdit);
+      ta.addEventListener('keydown', e => {
+        e.stopPropagation();
+        if (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); endInlineEdit(); }
+      });
+      ta.focus(); ta.select();
+      notify('✏️ सीधे लिखें · खत्म करने के लिए बाहर click या Ctrl+Enter');
+    }
+
     let textDrag = null;
+    function textHitAt(p, m) {
+      m = m || 0;
+      for (let k = textBoxes.length - 1; k >= 0; k--) {
+        const b = textBoxes[k], a = -(b.rot || 0) * Math.PI / 180, dx = p.x - b.cx, dy = p.y - b.cy;
+        const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+        if (Math.abs(lx) <= b.w / 2 + m && Math.abs(ly) <= b.h / 2 + m) return b;
+      }
+      return null;
+    }
+    function textHandleHit(b, p) {
+      const th = (b.rot || 0) * Math.PI / 180, c = Math.cos(th), sn = Math.sin(th);
+      const at = (lx, ly) => ({ x: b.cx + lx * c - ly * sn, y: b.cy + lx * sn + ly * c });
+      const near = q => Math.hypot(p.x - q.x, p.y - q.y) < 20;
+      if (near(at(0, -b.h / 2 - 4 - 36))) return 'rotate';
+      if ([[-1, -1], [1, -1], [1, 1], [-1, 1]].some(([sx, sy]) => near(at(sx * (b.w / 2 + 6), sy * (b.h / 2 + 4))))) return 'resize';
+      return null;
+    }
     function textDown(cx, cy, e) {
       if (state.cropMode || state.pickingColor) return;
       const p = toCanvasXY(cx, cy);
-      const hit = textBoxes.slice().reverse().find(b => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h);
+      const sel = state.selText >= 0 && !state.isPlaying && !state.isExporting ? textBoxes.find(b => b.i === state.selText) : null;
+      const hm = sel ? textHandleHit(sel, p) : null;
+      if (hm) {
+        const o = state.texts[sel.i];
+        textDrag = { o, mode: hm, cx: sel.cx, cy: sel.cy, size0: o.size, d0: Math.max(5, Math.hypot(p.x - sel.cx, p.y - sel.cy)) };
+        state.focus = 'text'; e.stopPropagation(); return;
+      }
+      const hit = textHitAt(p);
       if (!hit) return;
       const o = state.texts[hit.i];
-      textDrag = { o, dx: p.x - o.x * canvas.width, dy: p.y - o.y * canvas.height };
-      state.selText = hit.i; refreshTextPanel(); e.stopPropagation();
+      textDrag = { o, mode: 'move', dx: p.x - o.x * canvas.width, dy: p.y - o.y * canvas.height };
+      state.selText = hit.i; state.focus = 'text'; refreshTextPanel(); openTextDock(false); e.stopPropagation();
     }
     function textMove(cx, cy) {
       if (!textDrag) return;
-      const p = toCanvasXY(cx, cy);
-      textDrag.o.x = Math.max(0, Math.min(1, (p.x - textDrag.dx) / canvas.width));
-      textDrag.o.y = Math.max(0, Math.min(1, (p.y - textDrag.dy) / canvas.height));
+      const p = toCanvasXY(cx, cy), o = textDrag.o;
+      if (textDrag.mode === 'rotate') {
+        let deg = Math.atan2(p.x - textDrag.cx, -(p.y - textDrag.cy)) * 180 / Math.PI;
+        const near = Math.round(deg / 45) * 45;
+        deg = Math.abs(deg - near) <= 3 ? near : Math.round(deg);
+        o.rot = deg; $('inpTextRot').value = deg; notify('↻ घुमाव: ' + deg + '°');
+      } else if (textDrag.mode === 'resize') {
+        o.size = Math.round(Math.max(12, Math.min(400, textDrag.size0 * Math.hypot(p.x - textDrag.cx, p.y - textDrag.cy) / textDrag.d0)));
+        $('inpTextSize').value = o.size;
+      } else {
+        o.x = Math.max(0, Math.min(1, (p.x - textDrag.dx) / canvas.width));
+        o.y = Math.max(0, Math.min(1, (p.y - textDrag.dy) / canvas.height));
+      }
     }
+    const rotBy = d => { const r = $('inpTextRot'); r.value = (Number(r.value) || 0) + d; r.dispatchEvent(new Event('input')); r.dispatchEvent(new Event('change')); };
+    $('btnTextRotM').addEventListener('click', () => rotBy(-15));
+    $('btnTextRotP').addEventListener('click', () => rotBy(15));
+    $('btnTextRot0').addEventListener('click', () => { $('inpTextRot').value = 0; $('inpTextRot').dispatchEvent(new Event('input')); $('inpTextRot').dispatchEvent(new Event('change')); });
     canvasFrame.addEventListener('mousedown', e => textDown(e.clientX, e.clientY, e), true);
     canvasFrame.addEventListener('touchstart', e => textDown(e.touches[0].clientX, e.touches[0].clientY, e), { capture: true, passive: true });
     window.addEventListener('mousemove', e => textMove(e.clientX, e.clientY));
@@ -2835,7 +3244,7 @@
 
     async function selectClip(i) {
       if (state.switching) return;
-      stopPlay(); saveClip(); await activate(i); resetSettingsHistory();
+      setFocus('media'); stopPlay(); saveClip(); await activate(i); resetSettingsHistory();
     }
 
     async function moveClip(from, to) {
@@ -2898,7 +3307,78 @@
     const songLead = () => (state.audioMode === 'full' ? 0 : state.audioStart / rate());
     const span = () => Math.max(0.01, movieLen(), seq.audios.length ? songLead() + songStart(seq.audios.length) : 0);
 
+    // ===== Timeline की TEXT पट्टी: डिब्बा खींचकर आगे-पीछे / लंबा-छोटा करें =====
+    function fillTextStrip() {
+      const row = $('seqTextRow'), host = $('seqText'), has = state.texts.length > 0;
+      row.style.setProperty('display', has ? 'flex' : 'none', 'important');
+      host.innerHTML = '';
+      const inner = document.createElement('div'); inner.className = 'seq-inner'; host.appendChild(inner);
+      if (!has) return;
+      const T = span();
+      const items = state.texts.map((o, i) => ({ o, i, a: Math.min(o.from, T), b: o.to > 0 ? Math.min(o.to, T) : T }));
+      const order = items.slice().sort((x, y) => x.a - y.a), laneEnd = [];
+      order.forEach(it => {
+        let l = laneEnd.findIndex(e => e <= it.a + 0.001);
+        if (l < 0) { l = laneEnd.length; laneEnd.push(0); }
+        laneEnd[l] = it.b; it.lane = l;
+      });
+      const L = Math.max(1, laneEnd.length);
+      row.style.height = L > 1 ? Math.max(trackH, L * 26) + 'px' : '';
+      items.forEach(it => {
+        const chip = document.createElement('div');
+        chip.className = 'text-chip' + (it.i === state.selText ? ' active' : '');
+        chip.style.left = (it.a / T * 100) + '%'; chip.style.width = (Math.max(0.1, it.b - it.a) / T * 100) + '%';
+        chip.style.top = (it.lane / L * 100) + '%'; chip.style.height = (100 / L) + '%';
+        chip.title = 'खींचें = आगे-पीछे · किनारे खींचें = लंबा/छोटा · Right-click = Text Panel खोलें';
+        chip.innerHTML = '<i class="th L"></i><span></span><i class="th R"></i>';
+        chip.querySelector('span').textContent = '🔤 ' + it.o.text.replace(/\n/g, ' ');
+        chip.addEventListener('pointerdown', e => startTextBar(e, it.i, e.target.classList.contains('th') ? (e.target.classList.contains('L') ? 'L' : 'R') : 'move', inner));
+        chip.addEventListener('contextmenu', e => { e.preventDefault(); e.stopPropagation(); openTextMenu(e.clientX, e.clientY, it.i); });
+        inner.appendChild(chip);
+      });
+    }
+    function renderTextStrip() {
+      try { fillTextStrip(); applyStripZoom(); updateCursors(); } catch (e) {}
+    }
+    let textBar = null;
+    function startTextBar(e, i, mode, inner) {
+      if (e.button !== 0) return;
+      const o = state.texts[i], T = span();
+      e.preventDefault(); stopPlay(); state.focus = 'text';
+      textBar = { i, mode, x: e.clientX, from: o.from, end: o.to > 0 ? Math.min(o.to, T) : T, T, pps: inner.getBoundingClientRect().width / T, moved: false };
+      state.selText = i;
+    }
+    window.addEventListener('pointermove', e => {
+      const d = textBar;
+      if (!d) return;
+      if (!d.moved && Math.abs(e.clientX - d.x) < 3) return;
+      d.moved = true;
+      const o = state.texts[d.i]; if (!o) return;
+      const dt = (e.clientX - d.x) / d.pps, MIN = 0.3, len = d.end - d.from;
+      let marks = [0, d.T], acc = 0;
+      seq.clips.forEach((c, k) => { acc += lenOf(k) / speedOf(k); marks.push(acc); });
+      const snap = t => { for (const m of marks) if (Math.abs(m - t) * d.pps < 7) return m; return t; };
+      let from = d.from, end = d.end;
+      if (d.mode === 'move') {
+        from = Math.max(0, Math.min(d.T - len, d.from + dt)); end = from + len;
+        const sa = snap(from), sb = snap(end);
+        if (sa !== from) { from = sa; end = from + len; } else if (sb !== end) { end = sb; from = end - len; }
+        from = Math.max(0, from); end = Math.min(d.T, end);
+      } else if (d.mode === 'L') from = Math.max(0, Math.min(d.end - MIN, snap(d.from + dt)));
+      else end = Math.max(d.from + MIN, Math.min(d.T, snap(d.end + dt)));
+      o.from = Math.round(from * 100) / 100; o.to = end >= d.T - 0.05 ? 0 : Math.round(end * 100) / 100;
+      $('inpTextFrom').value = o.from; $('inpTextTo').value = o.to || '';
+      renderTextStrip();
+    });
+    window.addEventListener('pointerup', () => {
+      const d = textBar;
+      if (!d) return;
+      textBar = null;
+      refreshTextPanel();
+    });
+
     function renderStrip() {
+      emptyHint.classList.toggle('hidden', !!(seq.clips.length || seq.audios.length || state.hasCustomAudio));
       const inner = id => {
         const d = document.createElement('div');
         d.className = 'seq-inner'; $(id).innerHTML = ''; $(id).appendChild(d); return d;
@@ -2918,7 +3398,7 @@
         const chip = makeChip(x.file.name, null, songLen(x) * 1000, seq.sel.kind === 'audio' && seq.sel.i === i, clickAudio, moveAudio, removeAudio, 'audio', i);
         place(chip, pos, songLen(x)); a.appendChild(chip); pos += songLen(x);
       });
-      addPlusButtons(); renderFullLine(); resizeStage(); applyStripZoom(); setTlScroll(tlLeft); updateCursors();
+      addPlusButtons(); renderFullLine(); resizeStage(); fillTextStrip(); applyStripZoom(); setTlScroll(tlLeft); updateCursors();
     }
 
     function addAudios(files) {
@@ -3165,7 +3645,7 @@
     }
     async function openVideoMenu(x, y, i) {
       if (!seq.clips.length || state.switching) return;
-      stopPlay();
+      setFocus('media'); stopPlay();
       seq.sel = { kind: 'video', i };
       if (!seq.picked.has(seq.clips[i])) seq.picked.clear();
       if (i !== seq.cur) {
@@ -3284,7 +3764,7 @@
     }
     async function clickVideo(i, pct, e) {
       if (state.switching) return;
-      stopPlay();
+      setFocus('media'); stopPlay();
       if (e && (e.ctrlKey || e.metaKey || e.shiftKey)) {
         if (!seq.picked.size) seq.picked.add(seq.clips[seq.cur]);
         if (e.shiftKey) {
@@ -3740,7 +4220,7 @@
     }
     let resumeAfter = false;
     // सफ़ेद playhead को खींचो = आगे-पीछे देखो, clip को खींचो = जगह बदलो
-    function startScrub(x) { scrubbing = true; resumeAfter = state.isPlaying; stopPlay(); scrub(x, false); }
+    function startScrub(x) { setFocus('media'); scrubbing = true; resumeAfter = state.isPlaying; stopPlay(); scrub(x, false); }
     fullLine.addEventListener('pointerdown', e => {
       if (e.button !== 0 || !seq.clips.length) return;
       e.preventDefault();
@@ -3852,8 +4332,10 @@
       const hit = hitTest(toCanvasXY(e.clientX, e.clientY));
       canvas.style.cursor = hit === 'resize' ? 'nwse-resize' : hit === 'rotate' ? 'grab' : hit === 'move' ? 'move' : 'default';
     });
-    canvas.addEventListener('dblclick', () => {
+    canvas.addEventListener('dblclick', e => {
       if (!state.mediaType || state.cropMode) return;
+      const q = toCanvasXY(e.clientX, e.clientY);
+      if (state.editingText >= 0 || textHitAt(q, 4)) return;
       state.rot = 0; autoFit(); saveClip(); state.selected = false; notify('⛶ पूरी screen');
     });
     workspace.addEventListener('mousedown', e => { if (e.target !== canvas) state.selected = false; });
@@ -4181,7 +4663,7 @@
               error: e => { throw e; }
             });
             vEnc.configure({ codec: 'vp8', width: w, height: h, bitrate, framerate: fps, latencyMode: 'realtime' });
-            const totalFrames = Math.max(1, Math.round(totalOutSec * fps));
+            const totalFrames = Math.max(1, Math.round(totalOutSec * fps)); expT0 = performance.now();
             let globalFrame = 0, baseOut = 0;
             vidEl.muted = true;
             for (let i = 0; i < clips.length && !cancelled; i++) {
@@ -4201,7 +4683,7 @@
                   globalFrame++;
                   if (globalFrame % 8 === 0) {
                     const pct = Math.min(98, Math.round(globalFrame / totalFrames * 100));
-                    progFill.style.width = pct + '%'; progSub.textContent = `तेज़ रेंडरिंग (${fps} FPS): ${pct}%`;
+                    progFill.style.width = pct + '%'; progSub.textContent = `तेज़ रेंडरिंग (${fps} FPS): ${pct}%` + etaText(pct);
                     await workerWait(0);
                   }
                   while (vEnc.encodeQueueSize > 8 && !cancelled) await workerWait(4);
@@ -4229,7 +4711,7 @@
                   globalFrame++;
                   if (globalFrame % 6 === 0) {
                     const pct = Math.min(98, Math.round(globalFrame / totalFrames * 100));
-                    progFill.style.width = pct + '%'; progSub.textContent = `एक्सपोर्ट (${fps} FPS): ${pct}% · टैब बदल सकते हैं`;
+                    progFill.style.width = pct + '%'; progSub.textContent = `एक्सपोर्ट (${fps} FPS): ${pct}%` + etaText(pct) + ' · टैब बदल सकते हैं';
                     await workerWait(0);
                   }
                   while (vEnc.encodeQueueSize > 8 && !cancelled) await workerWait(4);
@@ -4282,7 +4764,7 @@
           } else { progHead.textContent = 'Export रद्द'; progSub.textContent = ''; }
         };
         state.curTime = 0; if (state.mediaType === 'video') vidEl.currentTime = state.trimIn;
-        exportRec = rec; rec.start(200); startPlay();
+        exportRec = rec; expT0 = performance.now(); rec.start(200); startPlay();
         let lastT = performance.now();
         stopBg = startBgTicker(Math.round(1000 / fps), () => {
           if (cancelled) { if (rec.state !== 'inactive') rec.stop(); return; }
@@ -4298,7 +4780,7 @@
           }
           drawStageFrame(n);
           if (vTrack && vTrack.requestFrame) vTrack.requestFrame();
-          progFill.style.width = Math.min(96, Math.round((globalTime() / Math.max(2, totalTime())) * 100)) + '%';
+          { const pc = Math.min(96, Math.round((globalTime() / Math.max(2, totalTime())) * 100)); progFill.style.width = pc + '%'; progSub.textContent = 'एक्सपोर्ट: ' + pc + '%' + etaText(pc); }
           if (!state.isPlaying) setTimeout(() => { if (rec.state !== 'inactive') rec.stop(); }, 250);
         });
       } catch (err) {
